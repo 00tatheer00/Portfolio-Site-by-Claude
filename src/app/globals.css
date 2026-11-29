@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-meta { display: grid; gap: 6px; justify-self: end; text-align: right; }
 .hero-stage { position: relative; flex: 1; min-height: 160px; }
 .blob { position: absolute; inset: -6% 14% -14% 14%; z-index: 1; }
-.photo { position: absolute; z-index: 3; left: clamp(0px, 4vw, 80px); bottom: 2%; width: clamp(150px, 15vw, 240px); aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; background: linear-gradient(150deg, var(--blue), #6A5CFF 60%, var(--lilac)); rotate: -6deg; box-shadow: 0 30px 60px -20px rgba(14,14,17,.35); transition: rotate .7s var(--out), scale .7s var(--out); }
+.photo { position: absolute; z-index: 3; left: clamp(0px, 4vw, 80px); bottom: -12%; width: clamp(170px, 17vw, 280px); aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; background: linear-gradient(150deg, var(--blue), #6A5CFF 60%, var(--lilac)); rotate: -6deg; box-shadow: 0 30px 60px -20px rgba(14,14,17,.35); transition: rotate .7s var(--out), scale .7s var(--out); }
 .photo:hover { rotate: 0deg; scale: 1.05; }
 .photo .mono-fallback { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 72px; color: #fff; letter-spacing: -.04em; }
 .photo-tag { position: absolute; z-index: 4; left: 12px; bottom: 12px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; }

@@ -89,7 +89,7 @@ export default function Hero() {
           <Blob />
           <div className="photo" data-cursor="hi!">
             {img ? (
-              <Image src={PROFILE.photo} alt={PROFILE.name} fill priority sizes="240px" style={{ objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
+              <Image src={PROFILE.photo} alt={PROFILE.name} fill priority sizes="(max-width:900px) 45vw, 280px" style={{ objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
             ) : <div className="mono-fallback">ST</div>}
             <span className="photo-tag">👋 That&apos;s me</span>
           </div>
