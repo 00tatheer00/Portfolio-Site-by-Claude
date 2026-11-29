@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE, FAQ } from "@/lib/site";
 import { PROFILE, EXPERIENCE, CERTS, WINS, STACK } from "@/lib/data";
 import "./globals.css";
@@ -129,21 +127,15 @@ const jsonLd = {
   ],
 };
 
-// Runs before first paint: skip the intro loader on repeat visits in the same session.
-const noLoader = `try{if(sessionStorage.getItem('st-seen'))document.documentElement.classList.add('no-loader');sessionStorage.setItem('st-seen','1')}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: noLoader }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body data-theme="light">
         <a href="#main" className="skip">Skip to content</a>
         {children}
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

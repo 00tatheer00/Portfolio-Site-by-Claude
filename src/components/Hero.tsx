@@ -41,8 +41,7 @@ export default function Hero() {
   // On slow devices / repeat visits the hero is simply shown: nothing waits on JS.
   const intro = useRef(false);
   useGSAP(() => {
-    const covered = !document.documentElement.classList.contains("no-loader")
-      && !matchMedia("(prefers-reduced-motion: reduce)").matches && performance.now() < 1000;
+    const covered = !matchMedia("(prefers-reduced-motion: reduce)").matches && performance.now() < 3200;
     intro.current = covered;
     if (!covered) return;
     gsap.set(".hero-name .ch", { yPercent: 100 });
@@ -100,7 +99,7 @@ export default function Hero() {
           {Blob3d ? <Blob3d /> : <div className="blob blob-css" aria-hidden><i /></div>}
           <div className="photo" data-cursor="hi!">
             {img ? (
-              <Image src={PROFILE.photo} alt="Portrait of S Tatheer Hussain, software engineer and educator" fill priority fetchPriority="high" sizes="(max-width:900px) 45vw, 280px" style={{ objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
+              <Image src="/tatheer.webp" width={600} height={800} alt="Portrait of S Tatheer Hussain, software engineer and educator" priority fetchPriority="high" sizes="(max-width:900px) 45vw, 280px" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
             ) : <div className="mono-fallback">ST</div>}
             <span className="photo-tag">👋 That&apos;s me</span>
           </div>

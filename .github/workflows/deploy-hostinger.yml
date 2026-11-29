@@ -1,0 +1,50 @@
+name: Deploy to Hostinger
+
+# Builds the static site and uploads ./out to Hostinger over FTP on every push to main.
+# One-time setup: GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret:
+#   FTP_SERVER    e.g. ftp.tatheerii.com  (hPanel -> Files -> FTP Accounts)
+#   FTP_USERNAME  e.g. u123456789.tatheerii.com
+#   FTP_PASSWORD  your FTP password
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Check FTP secrets
+        id: secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: echo "ready=$([ -n "$FTP_SERVER" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to Hostinger (public_html)
+        if: steps.secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
+          server-dir: ./public_html/
+          dangerous-clean-slate: false
+
+      - name: Skipped upload
+        if: steps.secrets.outputs.ready != 'true'
+        run: echo "::warning::FTP secrets not set yet. Site was built but not uploaded. See README > Deploy to Hostinger."

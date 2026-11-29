@@ -8,6 +8,8 @@ const AI_BOTS = [
   "Meta-ExternalAgent", "Amazonbot", "DuckAssistBot", "YouBot", "cohere-ai", "MistralAI-User",
 ];
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
