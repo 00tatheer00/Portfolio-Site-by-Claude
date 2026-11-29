@@ -31,18 +31,18 @@ To bring it back: `git checkout v1-design` (that branch is the older server vers
 - **CRO:** Hire me / WhatsApp buttons in the hero, "Trusted by" row, FAQ, contact form that sends a ready-made message to WhatsApp or email (no backend needed), floating WhatsApp button.
 
 ## Deploy to Hostinger (tatheerii.com)
-The site is exported as plain static files (`output: "export"`), so it runs on any Hostinger plan. No Node.js is needed.
+The project works on Hostinger in two ways.
 
-**Automatic (recommended):** every push to `main` builds the site and uploads it over FTP via `.github/workflows/deploy-hostinger.yml`.
-1. Hostinger hPanel → **Files → FTP Accounts**: note the FTP host, username and password.
-2. GitHub repo → **Settings → Secrets and variables → Actions** → add `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
-3. GitHub → **Actions → Deploy to Hostinger → Run workflow** (or just push).
+### Option A: Hostinger Node.js app (hPanel "Websites → Add website → Node.js app")
+- Connect this GitHub repo (auto-deploys on every push), **or** upload a ZIP of the source code (must contain `package.json` at its root, no `node_modules`/`.next`).
+- Framework: **Next.js** · Node version: **20 or 22** · Build command: `npm run build` · Start command: `npm start` · Output/root: default.
+- Then point `tatheerii.com` to the app in hPanel.
 
-**Manual:** `npm run build`, then upload everything *inside* `out/` (including the hidden `.htaccess`) into `public_html` with hPanel's File Manager.
+### Option B: Plain static hosting (public_html)
+- `npm run build:static`, then upload everything *inside* `out/` (including the hidden `.htaccess`) into `public_html`.
+- Or automatically: `.github/workflows/deploy-hostinger.yml` builds and uploads over FTP on every push once these GitHub repo secrets exist: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (hPanel → Files → FTP Accounts).
 
-**After it's live:** hPanel → Security → SSL: make sure SSL is active for `tatheerii.com`, then add the site to Google Search Console and Bing Webmaster Tools and submit `https://tatheerii.com/sitemap.xml`.
-
-`public/.htaccess` handles HTTPS + www → apex redirects, security headers, gzip/brotli, caching and the 404 page.
+**After it's live:** make sure SSL is active for `tatheerii.com`, then submit `https://tatheerii.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Your photo
 Your portrait lives at **`public/tatheer.jpg`**. Replace that file to change it.
