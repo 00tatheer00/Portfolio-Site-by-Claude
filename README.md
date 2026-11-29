@@ -6,10 +6,10 @@ Built with **Next.js 15 (App Router) + TypeScript**, and:
 
 | Library | Used for |
 | --- | --- |
-| GSAP + ScrollTrigger (`@gsap/react`) | Preloader timeline, hero character reveal, pinned horizontal journey, scrubbed manifesto, stacking cards, counters |
+| GSAP + ScrollTrigger (`@gsap/react`) | Loader timeline, hero letter reveal, parallax, headline line reveals, light/dark section switching, counters |
 | Lenis | Smooth scrolling, synced to GSAP's ticker |
-| Three.js + React Three Fiber | Live GLSL shader background in the hero (domain-warped noise, mouse-reactive, tinted by mode) |
-| Framer Motion | Mode toggle pill, rotating headline, command palette, scroll progress bar |
+| Three.js + React Three Fiber | 3D liquid sphere in the hero (custom simplex-noise GLSL shader, mouse-reactive) |
+| Framer Motion | Expanding service rows, filterable journey list, copy-email toast |
 
 ## Design: Version 2 (current, on `main`)
 - **Palette:** warm bone `#F3EFE7`, deep ink `#0E0E11`, electric ultramarine `#2B36F5`, lilac `#C3BFFF`, spark orange `#FF6A3D`
