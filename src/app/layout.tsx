@@ -147,10 +147,21 @@ const jsonLd = {
   ],
 };
 
+/* Runs in <head> before the page paints (no bundle needed). Signals the loader to exit (html.ld-done)
+   once the intro has played (~3s) AND the brand fonts + hero photo are ready. Max 10s. */
+const loaderGate = `(function(){var d=document.documentElement,t0=performance.now(),MIN=3000,MAX=10000,fin=false;
+function done(){if(fin)return;fin=true;d.classList.add('ld-done')}
+function font(v,w){try{var f=getComputedStyle(d).getPropertyValue(v).split(',')[0].trim();return f&&document.fonts?document.fonts.load(w+' 64px '+f).catch(function(){}):null}catch(e){return null}}
+function img(){var i=document.querySelector('.photo img');return i&&!i.complete?new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}):null}
+function go(){Promise.all([font('--f-display','800'),font('--f-sans','400'),img()]).then(function(){setTimeout(done,Math.max(0,MIN-(performance.now()-t0)))},function(){setTimeout(done,Math.max(0,MIN-(performance.now()-t0)))})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(done,MAX);})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: loaderGate }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body data-theme="light">

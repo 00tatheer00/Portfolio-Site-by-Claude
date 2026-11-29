@@ -2,10 +2,8 @@
 import { useEffect } from "react";
 import { useApp } from "./Providers";
 
-/** 4-second intro loader driven entirely by CSS (see .loader in globals.css): it starts with the
- *  server HTML and never waits on JavaScript. JS only tells the hero to animate in as the
- *  blue wipe starts leaving (~3.45s). */
-export const LOADER_MS = 3450;
+/** Intro loader: CSS animation that starts with the server HTML; exits when the inline gate script
+ *  (layout.tsx) marks the page ready. This component only cues the hero reveal. */
 const ROLES = ["Software Engineer", "Educator", "System Designer", "Mentor"];
 
 export default function Loader() {
@@ -23,10 +21,18 @@ export default function Loader() {
       };
       tick();
     }
-    const left = LOADER_MS - performance.now();
-    if (left <= 0) { setLoaded(true); return () => cancelAnimationFrame(raf); }
-    const t = setTimeout(() => setLoaded(true), left);
-    return () => { clearTimeout(t); cancelAnimationFrame(raf); };
+    // The inline <head> script adds html.ld-done when fonts + photo are ready (min ~3s).
+    // Start the hero reveal as the blue wipe begins to leave.
+    const d = document.documentElement;
+    let t = 0;
+    const reveal = () => { t = window.setTimeout(() => setLoaded(true), 450); };
+    let mo: MutationObserver | null = null;
+    if (d.classList.contains("ld-done")) reveal();
+    else {
+      mo = new MutationObserver(() => { if (d.classList.contains("ld-done")) { mo?.disconnect(); reveal(); } });
+      mo.observe(d, { attributes: true, attributeFilter: ["class"] });
+    }
+    return () => { mo?.disconnect(); clearTimeout(t); cancelAnimationFrame(raf); };
   }, [setLoaded]);
 
   return (
@@ -35,7 +41,7 @@ export default function Loader() {
       <div className="loader-inner">
         <div className="loader-top mono"><span>S Tatheer Hussain</span><span>Portfolio ©2026</span></div>
         <div>
-          <div className="loader-name">{[..."TATHEER"].map((c, i) => <span key={i} style={{ animationDelay: `${i * 0.06}s, ${2.95 + i * 0.03}s` }}>{c}</span>)}</div>
+          <div className="loader-name">{[..."TATHEER"].map((c, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}>{c}</span>)}</div>
           <div className="loader-row" style={{ marginTop: 18 }}>
             <div className="loader-pct" />
             <div className="loader-roles mono">
