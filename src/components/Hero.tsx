@@ -1,109 +1,120 @@
 "use client";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "./Providers";
-import { PROFILE, ROTATE } from "@/lib/data";
+import { PROFILE } from "@/lib/data";
 
-const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
+const Blob = dynamic(() => import("./Blob"), { ssr: false });
 
-const chars = (s: string) => [...s].map((c, i) => <span className="char" key={i}>{c === " " ? " " : c}</span>);
+export function useClock(withSeconds = false) {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const f = () => setT(new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", ...(withSeconds ? { second: "2-digit" } : {}) }));
+    f(); const id = setInterval(f, 1000); return () => clearInterval(id);
+  }, [withSeconds]);
+  return t;
+}
 
 export default function Hero() {
-  const { mode, setMode, loaded } = useApp();
+  const { loaded } = useApp();
   const root = useRef<HTMLElement>(null);
-  const [ri, setRi] = useState(0);
-  const [time, setTime] = useState("");
-  const [imgOk, setImgOk] = useState(true);
+  const name = useRef<HTMLHeadingElement>(null);
+  const [img, setImg] = useState(true);
+  const time = useClock();
 
-  useEffect(() => {
-    const id = setInterval(() => setRi((i) => i + 1), 3000);
-    return () => clearInterval(id);
-  }, []);
-  useEffect(() => {
-    const t = () => setTime(new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit" }));
-    t();
-    const id = setInterval(t, 30000);
-    return () => clearInterval(id);
+  // Fit "TATHEER" exactly to the container width
+  useLayoutEffect(() => {
+    const fit = () => {
+      const h = name.current!; const w = h.parentElement!.parentElement!.clientWidth;
+      h.style.fontSize = "100px";
+      // full width, but never taller than ~38% of the viewport
+      const byW = (100 * w) / h.getBoundingClientRect().width;
+      const byH = (innerHeight * 0.38) / 0.8;
+      h.style.fontSize = Math.min(byW, byH) + "px";
+      // Surname fills whatever width is left
+      const aside = h.parentElement!.nextElementSibling as HTMLElement | null;
+      const word = aside?.querySelector<HTMLElement>(".split-line:last-child > span");
+      if (aside && word && getComputedStyle(aside).display !== "none") {
+        aside.style.fontSize = "100px";
+        const free = w - h.getBoundingClientRect().width - 32;
+        aside.style.fontSize = Math.max(0, (100 * free) / word.getBoundingClientRect().width) + "px";
+      }
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
   }, []);
 
   useGSAP(() => {
-    gsap.set(".hero-name .char", { yPercent: 115, rotate: 8 });
-    gsap.set(".portrait", { clipPath: "inset(100% 0% 0% 0% round 999px 999px 24px 24px)" });
-    gsap.set(".portrait img", { scale: 1.4 });
-    gsap.set(".hero-fade", { opacity: 0, y: 24 });
+    gsap.set(".hero-name .ch", { yPercent: 100 });
+    gsap.set(".hero-up", { y: 40, opacity: 0 });
+    gsap.set(".photo", { scale: 0, rotate: -30 });
+    gsap.set(".blob", { scale: 0.4, opacity: 0 });
   }, { scope: root });
 
   useGSAP(() => {
     if (!loaded) return;
-    const tl = gsap.timeline({ delay: 0.25 });
-    tl.to(".hero-name .char", { yPercent: 0, rotate: 0, duration: 1.3, ease: "expo.out", stagger: 0.035 })
-      .to(".portrait", { clipPath: "inset(0% 0% 0% 0% round 999px 999px 24px 24px)", duration: 1.5, ease: "expo.inOut" }, 0)
-      .to(".portrait img", { scale: 1, duration: 1.8, ease: "expo.out" }, 0.3)
-      .to(".hero-fade", { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: "power3.out" }, 0.6);
+    const tl = gsap.timeline({ delay: 0.35 });
+    tl.to(".hero-name .ch", { yPercent: 0, duration: 1.4, ease: "expo.out", stagger: 0.06 })
+      .to(".blob", { scale: 1, opacity: 1, duration: 1.8, ease: "expo.out" }, 0.1)
+      .to(".hero-up", { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.07 }, 0.3)
+      .to(".photo", { scale: 1, rotate: 0, duration: 1.4, ease: "elastic.out(1,0.7)", clearProps: "rotate" }, 0.6);
 
-    // Scroll: name drifts and portrait parallaxes as the hero leaves
-    gsap.to(".hero-name", { yPercent: -18, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(".portrait img", { yPercent: -12, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+    const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+    gsap.to(".hero-name", { yPercent: 30, ease: "none", scrollTrigger: st });
+    gsap.to(".blob", { yPercent: -25, scale: 0.85, ease: "none", scrollTrigger: st });
+    gsap.to(".photo", { yPercent: -60, ease: "none", scrollTrigger: st });
   }, { scope: root, dependencies: [loaded] });
 
-  const color = mode === "build" ? "#c6ff3d" : "#ff7a45";
-  const words = ROTATE[mode];
-
   return (
-    <header className="hero" id="top" ref={root}>
-      <HeroCanvas color={color} />
-      <div className="wrap">
-        <div className="hero-grid">
-          <div>
-            <div className="hero-tag hero-fade">
-              <span className="pulse" /> {PROFILE.location} · {time} PKT · Open to collaborations
-            </div>
-            <h1 className="hero-name" aria-label={PROFILE.name}>
-              <span className="line"><span className="char s">S</span>{chars(PROFILE.first)}</span>
-              <span className="line it">{chars(PROFILE.last)}</span>
-            </h1>
-            <div className="hero-bottom">
-              <p className="hero-rot hero-fade" style={{ margin: 0 }}>
-                I <span className="slot">
-                  <AnimatePresence mode="wait">
-                    <motion.em key={mode + ri} initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "-110%" }} transition={{ duration: 0.5, ease: [0.7, 0, 0.2, 1] }}>
-                      {words[ri % words.length]}
-                    </motion.em>
-                  </AnimatePresence>
-                </span>
-                <br />{mode === "build" ? "Senior Software Developer @ Tech4Edges." : "Visiting Lecturer @ University of Peshawar."}
-              </p>
-              <div className="hero-fade">
-                <div className="mode" role="tablist" aria-label="View mode">
-                  <motion.span className="mode-pill" animate={{ x: mode === "build" ? "0%" : "100%" }} transition={{ type: "spring", stiffness: 380, damping: 32 }} />
-                  <button className={mode === "build" ? "on" : ""} onClick={() => setMode("build")} role="tab" aria-selected={mode === "build"}>⌘ Engineer</button>
-                  <button className={mode === "teach" ? "on" : ""} onClick={() => setMode("teach")} role="tab" aria-selected={mode === "teach"}>✦ Educator</button>
-                </div>
-                <div className="mode-hint">two minds, one person. flip it.</div>
-              </div>
-            </div>
+    <header className="hero" id="top" ref={root} data-theme-section="light">
+      <div className="wrap" style={{ width: "100%", flex: 1, display: "flex", flexDirection: "column" }}>
+        <div className="hero-top">
+          <p className="hero-intro hero-up" style={{ margin: 0 }}>
+            <strong>Software engineer &amp; educator</strong> building scalable systems by day and training the next generation of developers by night.
+          </p>
+          <div className="hero-up mono mute" style={{ lineHeight: 1.8 }}>
+            Currently<br /><span style={{ color: "var(--fg)" }}>Senior Developer @ Tech4Edges</span><br /><span style={{ color: "var(--fg)" }}>Lecturer @ University of Peshawar</span>
           </div>
+          <div className="hero-meta hero-up mono">
+            <span className="mute">Based in</span><span>Peshawar, PK · {time}</span>
+          </div>
+        </div>
 
-          <div style={{ position: "relative" }}>
-            <div className="portrait" data-cursor="hello">
-              {imgOk ? (
-                <Image src={PROFILE.photo} alt={PROFILE.name} fill priority sizes="(max-width:760px) 62vw, 26vw" onError={() => setImgOk(false)} style={{ objectFit: "cover" }} />
-              ) : (
-                <div className="portrait-fallback">ST</div>
-              )}
-            </div>
-            <div className="portrait-badge hero-fade" aria-hidden>
-              <svg viewBox="0 0 120 120">
-                <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
-                <text><textPath href="#circ">ENGINEER ✦ EDUCATOR ✦ DESIGNER ✦ </textPath></text>
-              </svg>
-              <i />
-            </div>
+        <div className="hero-stage">
+          <Blob />
+          <div className="photo" data-cursor="hi!">
+            {img ? (
+              <Image src={PROFILE.photo} alt={PROFILE.name} fill priority sizes="240px" style={{ objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
+            ) : <div className="mono-fallback">ST</div>}
+            <span className="photo-tag">👋 That&apos;s me</span>
           </div>
+          <div className="hero-chips">
+            <span className="chip-float hero-up"><i style={{ background: "var(--blue)" }} />2,000+ students mentored</span>
+            <span className="chip-float hero-up"><i style={{ background: "var(--sun)" }} />Best Teacher Award 2025</span>
+            <span className="chip-float hero-up"><i style={{ background: "var(--mint)" }} />5+ years shipping</span>
+          </div>
+        </div>
+
+        <div className="hero-namerow">
+          <div style={{ overflow: "hidden" }}>
+            <h1 className="hero-name" ref={name} aria-label={PROFILE.name}>
+              {[..."TATHEER"].map((c, i) => <span className="ch" key={i}>{c}</span>)}
+            </h1>
+          </div>
+          <div className="hero-aside">
+            <span className="split-line"><span className="ch">S.</span></span>
+            <span className="split-line"><span className="ch">HUSSAIN</span></span>
+          </div>
+        </div>
+        <div className="hero-bottom mono hero-up">
+          <span>S Tatheer Hussain ©2026</span>
+          <span className="scroll-cue"><i />Scroll to explore</span>
+          <span>Engineer · Educator · Designer</span>
         </div>
       </div>
     </header>

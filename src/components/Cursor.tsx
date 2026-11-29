@@ -2,59 +2,40 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-/** Ring + dot cursor. Elements with [data-cursor="label"] expand the ring and show the label.
- *  Elements with [data-magnetic] get pulled toward the pointer. */
+/** Ultramarine dot. [data-cursor="label"] grows it into a labelled bubble; links/buttons enlarge it.
+ *  [data-magnetic] elements are pulled toward the pointer. */
 export default function Cursor() {
-  const ring = useRef<HTMLDivElement>(null);
-  const dot = useRef<HTMLDivElement>(null);
+  const el = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (matchMedia("(hover: none)").matches) return;
-    const rx = gsap.quickTo(ring.current, "x", { duration: 0.5, ease: "power3" });
-    const ry = gsap.quickTo(ring.current, "y", { duration: 0.5, ease: "power3" });
-    const dx = gsap.quickTo(dot.current, "x", { duration: 0.08 });
-    const dy = gsap.quickTo(dot.current, "y", { duration: 0.08 });
+    const xTo = gsap.quickTo(el.current, "x", { duration: 0.45, ease: "power3" });
+    const yTo = gsap.quickTo(el.current, "y", { duration: 0.45, ease: "power3" });
     let state = "";
-
     const move = (e: PointerEvent) => {
-      rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY);
-      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor], a, button, input");
-      const next = t ? t.dataset.cursor ?? "hover" : "";
+      xTo(e.clientX); yTo(e.clientY);
+      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor], a, button");
+      const next = t ? t.dataset.cursor ?? "link" : "";
       if (next === state) return;
       state = next;
-      const big = next && next !== "hover";
-      gsap.to(ring.current, { scale: big ? 2.6 : next ? 1.6 : 1, backgroundColor: big ? "#fff" : "rgba(255,255,255,0)", duration: 0.4, ease: "power3" });
-      gsap.to(dot.current, { scale: next ? 0 : 1, duration: 0.3 });
-      if (label.current) {
-        label.current.textContent = big ? next : "";
-        gsap.to(label.current, { opacity: big ? 1 : 0, duration: 0.3 });
-      }
+      const big = next && next !== "link";
+      gsap.to(el.current, { scale: big ? 6 : next ? 2.6 : 1, opacity: next === "link" ? 0.35 : 1, backgroundColor: big ? "#0E0E11" : "#2B36F5", duration: 0.5, ease: "power3" });
+      label.current!.textContent = big ? next : "";
+      gsap.to(label.current, { opacity: big ? 1 : 0, scale: big ? 1 / 6 : 1, duration: 0.3 });
     };
-
-    const mags = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]"));
-    const cleanups = mags.map((el) => {
-      const mx = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1,0.35)" });
-      const my = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1,0.35)" });
-      const mm = (e: PointerEvent) => {
-        const r = el.getBoundingClientRect();
-        mx((e.clientX - (r.left + r.width / 2)) * 0.35);
-        my((e.clientY - (r.top + r.height / 2)) * 0.35);
-      };
-      const ml = () => { mx(0); my(0); };
-      el.addEventListener("pointermove", mm);
-      el.addEventListener("pointerleave", ml);
-      return () => { el.removeEventListener("pointermove", mm); el.removeEventListener("pointerleave", ml); };
-    });
-
     addEventListener("pointermove", move);
-    return () => { removeEventListener("pointermove", move); cleanups.forEach((c) => c()); };
+
+    const offs = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]")).map((m) => {
+      const mx = gsap.quickTo(m, "x", { duration: 0.8, ease: "elastic.out(1,0.3)" });
+      const my = gsap.quickTo(m, "y", { duration: 0.8, ease: "elastic.out(1,0.3)" });
+      const mm = (e: PointerEvent) => { const r = m.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.4); my((e.clientY - r.top - r.height / 2) * 0.4); };
+      const ml = () => { mx(0); my(0); };
+      m.addEventListener("pointermove", mm); m.addEventListener("pointerleave", ml);
+      return () => { m.removeEventListener("pointermove", mm); m.removeEventListener("pointerleave", ml); };
+    });
+    return () => { removeEventListener("pointermove", move); offs.forEach((f) => f()); };
   }, []);
 
-  return (
-    <>
-      <div className="cur-ring" ref={ring}><span ref={label} /></div>
-      <div className="cur-dot" ref={dot} />
-    </>
-  );
+  return <div className="cursor" ref={el}><span ref={label} /></div>;
 }

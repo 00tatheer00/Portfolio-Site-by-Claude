@@ -99,3 +99,10 @@ export const RESEARCH = [
   "Human–Computer Interaction",
   "Software Architecture",
 ];
+
+export const SERVICES = [
+  { n: "01", t: "Software Engineering", d: "Full-stack web applications with React, Next.js, Node and Laravel. Secure, fast and built to scale.", tags: ["Next.js", "Node.js", "Laravel", "REST"] },
+  { n: "02", t: "System Design", d: "Architecture that survives real traffic: microservices, auth, data modelling, CI/CD and cloud deployment.", tags: ["Microservices", "AWS", "Docker", "CI/CD"] },
+  { n: "03", t: "Teaching & Curriculum", d: "Industry-aligned courses and bootcamps. 2,000+ developers trained, from first line of code to first job.", tags: ["MERN", "OOP", "Bootcamps", "University"] },
+  { n: "04", t: "Tech Leadership", d: "Leading teams and digital transformation: strategy, branding, platforms and the people who build them.", tags: ["Teams", "Strategy", "Mentorship"] },
+];

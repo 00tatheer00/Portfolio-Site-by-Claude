@@ -11,14 +11,17 @@ Built with **Next.js 15 (App Router) + TypeScript**, and:
 | Three.js + React Three Fiber | Live GLSL shader background in the hero (domain-warped noise, mouse-reactive, tinted by mode) |
 | Framer Motion | Mode toggle pill, rotating headline, command palette, scroll progress bar |
 
-## Signature features
-- **Cinematic preloader**: counter 000→100, cycling titles, boot log, split-curtain reveal
-- **Engineer / Educator mode switch**: the whole site re-themes (accent colour, shader colour, copy, highlighted roles)
-- **Career as `git log`**: pinned horizontal scroll of commits, with `HEAD` badges on current roles
-- **Stack drawn as a system architecture** (Client → Server → Data → Cloud → Ops)
-- **Interactive terminal**: visitors can type `whoami`, `skills`, `experience`, `hire`…
-- **⌘K / Ctrl+K command palette**, magnetic buttons, custom blend-mode cursor, velocity-skewed marquee, film grain
-- Respects `prefers-reduced-motion`; fully responsive
+## Design: Version 2 (current, on `main`)
+- **Palette:** warm bone `#F3EFE7`, deep ink `#0E0E11`, electric ultramarine `#2B36F5`, lilac `#C3BFFF`, spark orange `#FF6A3D`
+- **Type:** Bricolage Grotesque (condensed display), Geist, Geist Mono
+- **Loader:** giant TATHEER letters, 0→100%, cycling roles, ultramarine wipe
+- **Hero:** live 3D liquid sphere (custom GLSL, reacts to the mouse), full-width name, tilted photo card, floating stat chips
+- **Page background shifts light ↔ dark** as you scroll between sections
+- Statement with colour pills · services rows that flood blue on hover · filterable, expandable journey list · bento grid of impact & awards · velocity marquee of the stack · sticky education card · scroll-lit research list · sticky-reveal blue footer with copy-email
+
+## Version 1 design
+The original dark editorial design (lime/orange, serif) lives on the **`v1-design`** branch.
+To bring it back: `git checkout v1-design`, or deploy that branch on Vercel.
 
 ## Your photo
 Put your portrait at **`public/tatheer.jpg`** (portrait orientation, about 1200px tall).

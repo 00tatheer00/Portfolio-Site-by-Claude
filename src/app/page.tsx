@@ -1,32 +1,27 @@
 "use client";
-import { useState } from "react";
 import Providers from "@/components/Providers";
-import Preloader from "@/components/Preloader";
+import Loader from "@/components/Loader";
 import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
-import { About, Journey, Marquee, Research, Stack, Wins } from "@/components/Sections";
-import { Contact, Nav, Palette, Terminal } from "@/components/Interactive";
+import { Credentials, Experience, Footer, Impact, Nav, Research, Services, Stack, Statement } from "@/components/Sections";
 
 export default function Home() {
-  const [pal, setPal] = useState(false);
   return (
     <Providers>
-      <Preloader />
+      <Loader />
       <Cursor />
-      <div className="grain" aria-hidden />
-      <Nav onPalette={() => setPal(true)} />
+      <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <About />
-        <Journey />
+        <Statement />
+        <Services />
+        <Experience />
+        <Impact />
         <Stack />
-        <Wins />
+        <Credentials />
         <Research />
-        <Terminal />
-        <Contact />
       </main>
-      <Palette open={pal} setOpen={setPal} />
+      <Footer />
     </Providers>
   );
 }

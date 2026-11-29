@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Inter_Tight } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--f-serif" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono" });
-const sans = Inter_Tight({ subsets: ["latin"], variable: "--f-sans" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], weight: "variable", axes: ["wdth", "opsz"], variable: "--f-display" });
+const sans = Geist({ subsets: ["latin"], variable: "--f-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--f-mono" });
 
 export const metadata: Metadata = {
-  title: "S Tatheer Hussain | Engineer · Educator · System Designer",
+  metadataBase: new URL("https://tatheer.dev"),
+  title: "S Tatheer Hussain | Software Engineer & Educator",
   description:
     "S Tatheer Hussain: Senior Software Developer and Visiting Lecturer from Peshawar. Builds scalable systems and has mentored 2,000+ developers.",
   openGraph: {
-    title: "S Tatheer Hussain",
+    title: "S Tatheer Hussain | Software Engineer & Educator",
     description: "Builds scalable systems. Has mentored 2,000+ developers.",
     images: ["/tatheer.jpg"],
   },
 };
 
+export const viewport = { themeColor: "#F3EFE7" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable} ${sans.variable}`}>
-      <body data-mode="build">{children}</body>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body data-theme="light">{children}</body>
     </html>
   );
 }
