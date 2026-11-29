@@ -1,0 +1,101 @@
+export type Mode = "build" | "teach";
+
+export const PROFILE = {
+  name: "S Tatheer Hussain",
+  first: "Tatheer",
+  last: "Hussain",
+  title: "Software Engineer · Educator · System Designer",
+  location: "Peshawar, Pakistan",
+  email: "tatheerabidi00@gmail.com",
+  phone: "+923275792600",
+  photo: "/tatheer.jpg",
+  links: {
+    linkedin: "https://www.linkedin.com/in/tatheer-hussain",
+    github: "https://github.com/00tatheer00",
+    projects: "https://tatheer-projects.vercel.app/",
+    whatsapp: "https://wa.me/923275792600",
+  },
+};
+
+export const ROTATE: Record<Mode, string[]> = {
+  build: ["architect scalable systems", "ship secure, fast products", "lead technology teams"],
+  teach: ["mentored 2,000+ developers", "lecture CS at University of Peshawar", "design curricula that get people hired"],
+};
+
+export type XP = {
+  t: "build" | "teach" | "edu";
+  role: string;
+  org: string;
+  when: string;
+  live?: boolean;
+  d: string;
+  tags: string[];
+};
+
+export const EXPERIENCE: XP[] = [
+  { t: "build", role: "Senior Software Developer", org: "Tech4Edges", when: "Jun 2025 — Present", live: true,
+    d: "Architecting and developing scalable web applications with modern engineering practice. Shipping secure, high-performance products with cross-functional teams.",
+    tags: ["System Design", "Next.js", "Node.js", "Scalability"] },
+  { t: "teach", role: "Visiting Lecturer, Dept. of CS", org: "University of Peshawar · IHS", when: "Sep 2025 — Present", live: true,
+    d: "Teaching undergraduate OOP, Software Engineering and Programming Fundamentals to CS, AI and medical students, with hands-on work that builds real problem-solving skill.",
+    tags: ["OOP", "Software Engineering", "Curriculum"] },
+  { t: "build", role: "Tech Manager", org: "Peaks & Plans Tours and Travels", when: "May 2025 — Present", live: true,
+    d: "Directing technology operations and digital transformation: website development, branding strategy and the digital platforms behind business growth.",
+    tags: ["Leadership", "Digital Transformation", "Brand"] },
+  { t: "teach", role: "Full Stack PHP Trainer", org: "Arfa Karim Technology Incubator", when: "Jul 2025 — Present", live: true,
+    d: "Hands-on training in PHP, MySQL and Laravel, guiding learners to build secure, database-driven, scalable applications.",
+    tags: ["PHP", "Laravel", "MySQL"] },
+  { t: "teach", role: "Advanced Web Application Trainer", org: "NAVTTC", when: "Aug 2025 — Dec 2025",
+    d: "Delivered government-funded Full Stack programmes across React, Next.js, Node, Express, MongoDB, PHP, Laravel and Firebase.",
+    tags: ["React", "Next.js", "MongoDB", "Laravel"] },
+  { t: "teach", role: "Senior WMA Trainer", org: "EncoderBytes", when: "Aug 2025 — Dec 2025",
+    d: "Led Web & Mobile Application Development programmes, mentoring developers on architecture, project delivery and modern workflows.",
+    tags: ["Architecture", "Mobile", "Mentorship"] },
+  { t: "build", role: "Graphics & Web Specialist", org: "Daastan Club and Travels", when: "Sep 2024 — Jun 2025",
+    d: "Built and maintained responsive websites that grew engagement and digital presence, plus brand-aligned visual content.",
+    tags: ["Responsive Web", "UI", "Brand"] },
+  { t: "teach", role: "Full Stack Development Trainer", org: "Saylani Mass IT Training, Peshawar", when: "Jan 2024 — Present", live: true,
+    d: "Trained and mentored 2,000+ students in MERN stack development through project-based learning.",
+    tags: ["MERN", "2,000+ students", "Project-based"] },
+  { t: "edu", role: "BS Computer Science", org: "University of Peshawar", when: "2020 — 2024",
+    d: "Foundations in Software Engineering, Data Structures, Algorithms, Database Systems and Object-Oriented Programming.",
+    tags: ["DSA", "Databases", "SE"] },
+];
+
+export const STACK: [string, string, string[]][] = [
+  ["L01", "Client", ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Responsive Design"]],
+  ["L02", "Server", ["Node.js", "Express.js", "PHP", "Laravel", "REST APIs", "Auth & AuthZ", "MVC", "Microservices"]],
+  ["L03", "Data", ["MongoDB", "PostgreSQL", "MySQL", "SQLite", "Firebase", "Supabase"]],
+  ["L04", "Cloud", ["AWS", "Vercel", "Render", "Netlify", "Heroku", "Firebase Hosting"]],
+  ["L05", "Ops", ["Git", "GitHub", "Docker", "CI/CD", "Postman", "Testing"]],
+];
+
+export const WINS = [
+  { k: "SMIT International · 2025", h: "Best Teacher Appreciation Award", s: "Recognised for teaching excellence across the Saylani network." },
+  { k: "Impact", h: "2,000+ Developers Mentored", s: "Full-stack web development, from zero to employable." },
+  { k: "Speaker", h: "Conferences, Seminars & Workshops", s: "University of Peshawar · Islamia College · UET · Agriculture University Peshawar" },
+  { k: "UET Peshawar", h: "University Panelist", s: "Invited to judge and evaluate student work." },
+  { k: "Competition", h: "Runner-Up, Speed Programming", s: "Fast, correct and calm under pressure." },
+  { k: "SMIT Peshawar", h: "Hackathon Prize Winner", s: "Coding Night." },
+  { k: "Academic", h: "FSc Scholarship Recipient", s: "Merit-based scholarship." },
+];
+
+export const CERTS: [string, string, string][] = [
+  ["2025", "Cloud Services & Deployment", "Firebase / Supabase"],
+  ["2025", "PHP & Laravel Development", "NAVTTC"],
+  ["2025", "Full-Stack Web Development", "freeCodeCamp"],
+  ["2024", "Front-End Developer Professional", "Meta"],
+  ["2024", "Certified MERN Stack Developer", "Saylani Mass IT Training"],
+  ["2023", "MERN Stack Development", "EncoderBytes"],
+  ["2023", "Version Control with Git & GitHub", "LinkedIn Learning"],
+];
+
+export const RESEARCH = [
+  "AI & Machine Learning",
+  "Software Engineering",
+  "Distributed & Cloud Computing",
+  "Web Application Security",
+  "Intelligent EdTech",
+  "Human–Computer Interaction",
+  "Software Architecture",
+];
