@@ -94,7 +94,7 @@ function Sphere() {
   });
   return (
     <mesh ref={mesh} scale={scale}>
-      <icosahedronGeometry args={[1, 96]} />
+      <icosahedronGeometry args={[1, typeof window !== "undefined" && innerWidth < 768 ? 40 : 72]} />
       <shaderMaterial ref={mat} vertexShader={vert} fragmentShader={frag} uniforms={uniforms} />
     </mesh>
   );
@@ -110,7 +110,7 @@ export default function Blob() {
   }, []);
   return (
     <div className="blob" ref={box} aria-hidden>
-      <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 2]} camera={{ position: [0, 0, 5], fov: 40 }} gl={{ alpha: true, antialias: true }}
+      <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.75]} camera={{ position: [0, 0, 5], fov: 40 }} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         eventSource={typeof document !== "undefined" ? document.body : undefined} eventPrefix="client">
         <Sphere />
       </Canvas>

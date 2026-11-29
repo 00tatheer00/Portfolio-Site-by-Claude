@@ -18,7 +18,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const l = new Lenis({ duration: reduce ? 0 : 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    const l = new Lenis({ anchors: { offset: -20 }, duration: reduce ? 0 : 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
     lenis.current = l;
     l.on("scroll", ScrollTrigger.update);
     const raf = (t: number) => l.raf(t * 1000);

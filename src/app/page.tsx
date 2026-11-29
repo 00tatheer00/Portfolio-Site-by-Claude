@@ -3,6 +3,7 @@ import Providers from "@/components/Providers";
 import Loader from "@/components/Loader";
 import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
+import { Trusted, Faq, ContactForm, FloatWhatsApp } from "@/components/Conversion";
 import { Credentials, Experience, Footer, Impact, Nav, Research, Services, Stack, Statement } from "@/components/Sections";
 
 export default function Home() {
@@ -11,8 +12,9 @@ export default function Home() {
       <Loader />
       <Cursor />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
+        <Trusted />
         <Statement />
         <Services />
         <Experience />
@@ -20,7 +22,10 @@ export default function Home() {
         <Stack />
         <Credentials />
         <Research />
+        <Faq />
+        <ContactForm />
       </main>
+      <FloatWhatsApp />
       <Footer />
     </Providers>
   );

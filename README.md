@@ -23,9 +23,21 @@ Built with **Next.js 15 (App Router) + TypeScript**, and:
 The original dark editorial design (lime/orange, serif) lives on the **`v1-design`** branch.
 To bring it back: `git checkout v1-design`, or deploy that branch on Vercel.
 
+## Speed, SEO, GEO, AIO & CRO
+- **Speed:** CSS-only loader (~1.4s, skipped on repeat visits); hero never waits on JavaScript; three.js is only downloaded on desktops with a real GPU (phones get a CSS sphere); off-screen animations pause; AVIF/WebP images; zero layout shift. Lighthouse (local): desktop performance 100, mobile 85–89, SEO 100.
+- **SEO:** title/description/canonical/Open Graph/Twitter cards, generated share image (`src/app/opengraph-image.jpg`), favicon + app icons, `sitemap.xml`, `robots.txt`, web manifest, semantic headings, security headers, `www` → apex redirect.
+- **Structured data (JSON-LD):** Person, ProfilePage, WebSite, ProfessionalService (with Peshawar geo), FAQPage.
+- **GEO / AIO (AI search):** `robots.txt` explicitly welcomes GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others; `/llms.txt` gives AI assistants a clean fact sheet; FAQ answers are always in the HTML; geo meta tags for Peshawar.
+- **CRO:** Hire me / WhatsApp buttons in the hero, "Trusted by" row, FAQ, contact form that sends a ready-made message to WhatsApp or email (no backend needed), floating WhatsApp button.
+- **Analytics:** Vercel Analytics + Speed Insights (enable them in the Vercel dashboard).
+
+## Connect tatheerii.com (Vercel)
+1. Vercel → Project → Settings → Domains → add `tatheerii.com` and `www.tatheerii.com`.
+2. At your domain registrar set the DNS records Vercel shows (usually `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`).
+3. After it's live: add the site to Google Search Console and Bing Webmaster Tools and submit `https://tatheerii.com/sitemap.xml`.
+
 ## Your photo
-Put your portrait at **`public/tatheer.jpg`** (portrait orientation, about 1200px tall).
-Until then the site shows an "ST" monogram in its place.
+Your portrait lives at **`public/tatheer.jpg`**. Replace that file to change it.
 
 ## Run locally
 ```bash

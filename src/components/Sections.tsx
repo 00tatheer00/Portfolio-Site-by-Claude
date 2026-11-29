@@ -30,15 +30,15 @@ export function Nav() {
     return () => st.kill();
   }, []);
   const go = (e: React.MouseEvent, h: string) => { e.preventDefault(); lenis.current?.scrollTo(h, { duration: 1.8 }); };
-  const links: [string, string][] = [["Work", "#services"], ["Journey", "#journey"], ["Impact", "#impact"], ["Stack", "#stack"], ["Contact", "#contact"]];
+  const links: [string, string][] = [["Work", "#services"], ["Journey", "#journey"], ["Impact", "#impact"], ["Stack", "#stack"], ["FAQ", "#faq"], ["Contact", "#hire"]];
   return (
     <nav className={`nav ${hide ? "hide" : ""}`}>
       <div className="wrap">
-        <a href="#top" className="brand" onClick={(e) => go(e, "#top")}><i>ST</i>Tatheer</a>
+        <a href="#top" className="brand" onClick={(e) => go(e, "#top")}><i aria-hidden>ST</i><span>Tatheer</span></a>
         <div className="nav-pill">
           {links.map(([l, h]) => <a key={h} href={h} onClick={(e) => go(e, h)}><span>{l}</span><span>{l}</span></a>)}
         </div>
-        <a className="status" href="#contact" onClick={(e) => go(e, "#contact")} data-magnetic><b />Available for work</a>
+        <a className="status" href="#hire" onClick={(e) => go(e, "#hire")} data-magnetic><b />Available for work</a>
       </div>
     </nav>
   );
@@ -86,20 +86,18 @@ export function Services() {
               <div className="svc-fill" />
               <div className="svc-row">
                 <span className="svc-n">({s.n})</span>
-                <span className="svc-t">{s.t}</span>
+                <h3 className="svc-t">{s.t}</h3>
                 <span className="svc-arrow">→</span>
               </div>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div className="svc-body" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }} style={{ overflow: "hidden", paddingLeft: 24, paddingRight: 24 }}>
-                    <span />
-                    <div style={{ paddingBottom: 36 }}>
-                      <p>{s.d}</p>
-                      <div className="svc-tags">{s.tags.map((t) => <span key={t}>{t}</span>)}</div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div className={`collapse ${open === i ? "on" : ""}`}>
+                <div className="svc-body" style={{ paddingLeft: 24, paddingRight: 24 }}>
+                  <span />
+                  <div style={{ paddingBottom: 36 }}>
+                    <p>{s.d}</p>
+                    <div className="svc-tags">{s.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -138,21 +136,17 @@ export function Experience() {
         <div className="xp-list">
           <AnimatePresence initial={false} mode="popLayout">
             {list.map((x) => (
-              <motion.div layout key={x.role} className="xp" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
+              <motion.div layout="position" key={x.role} className="xp" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
                 onClick={() => setOpen(open === x.role ? null : x.role)} data-cursor={open === x.role ? "close" : "open"}>
                 <div className="xp-row">
                   <span className="xp-when">{x.when}</span>
-                  <span className="xp-role">{x.role}</span>
+                  <h3 className="xp-role">{x.role}</h3>
                   <span className="xp-org">{x.org}</span>
                   <span className={`xp-type ${x.live ? "live" : ""}`}><i style={{ background: x.live ? "#fff" : dot(x.t) }} />{x.live ? "Now" : x.t === "edu" ? "Degree" : x.t === "build" ? "Build" : "Teach"}</span>
                 </div>
-                <AnimatePresence initial={false}>
-                  {open === x.role && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }} style={{ overflow: "hidden" }}>
-                      <div className="xp-body"><span /><div><p>{x.d}</p><div className="tags">{x.tags.map((t) => <span key={t}>{t}</span>)}</div></div></div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div className={`collapse ${open === x.role ? "on" : ""}`}>
+                  <div className="xp-body"><span /><div><p>{x.d}</p><div className="tags">{x.tags.map((t) => <span key={t}>{t}</span>)}</div></div></div>
+                </div>
               </motion.div>
             ))}
           </AnimatePresence>
@@ -185,7 +179,7 @@ export function Impact() {
           </div>
           <div className="bx lilac c5">
             <div style={{ display: "flex", justifyContent: "space-between" }}><span className="mono">SMIT International · 2025</span><span className="trophy">🏆</span></div>
-            <h4>Best Teacher Appreciation Award</h4>
+            <h3>Best Teacher Appreciation Award</h3>
           </div>
           <div className="bx c5 half" style={{ minHeight: 220 }}>
             <span className="mono">Experience</span>
@@ -193,23 +187,23 @@ export function Impact() {
           </div>
           <div className="bx bone c4 half">
             <span className="mono">Speaker</span>
-            <div><h4>4 universities</h4><p>University of Peshawar · Islamia College · UET · Agriculture University Peshawar</p></div>
+            <div><h3>4 universities</h3><p>University of Peshawar · Islamia College · UET · Agriculture University Peshawar</p></div>
           </div>
           <div className="bx sun c4 half">
             <span className="mono">Competition</span>
-            <h4>Runner-Up, Speed Programming</h4>
+            <h3>Runner-Up, Speed Programming</h3>
           </div>
           <div className="bx c4 half">
             <span className="mono">Coding Night · SMIT</span>
-            <h4>Hackathon Prize Winner</h4>
+            <h3>Hackathon Prize Winner</h3>
           </div>
           <div className="bx c6 half">
             <span className="mono">UET Peshawar</span>
-            <h4>University Panelist</h4>
+            <h3>University Panelist</h3>
           </div>
           <div className="bx c6 half">
             <span className="mono">Academic</span>
-            <h4>FSc Scholarship Recipient</h4>
+            <h3>FSc Scholarship Recipient</h3>
           </div>
         </div>
       </div>
@@ -231,8 +225,10 @@ function MarqRow({ items, dir }: { items: [string, string][]; dir: 1 | -1 }) {
       el.style.transform = `translate3d(${x}px,0,0)`;
       raf = requestAnimationFrame(loop);
     };
-    loop();
-    return () => { cancelAnimationFrame(raf); st.kill(); };
+    // only animate while on screen
+    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) loop(); });
+    io.observe(ref.current!);
+    return () => { cancelAnimationFrame(raf); st.kill(); io.disconnect(); };
   }, [dir]);
   const row = <div>{items.map(([t, c]) => <span className="tech" key={t}>{t}<small>{c}</small></span>)}</div>;
   return <div className="marq-row" ref={ref}>{row}{row}</div>;
@@ -255,7 +251,7 @@ export function Stack() {
           {STACK.map(([k, n, s]) => (
             <div className="layer" key={n}>
               <span className="mono mute">{k}</span>
-              <h5>{n}</h5>
+              <h3>{n}</h3>
               <ul>{s.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           ))}
@@ -329,7 +325,7 @@ export function Footer() {
     <div className="foot-clip" id="contact">
       <footer className="foot">
         <div className="wrap">
-          <span className="mono" style={{ opacity: 0.7 }}>Have a project, a course or a crazy idea?</span>
+          <span className="mono" style={{ opacity: 0.9 }}>Have a project, a course or a crazy idea?</span>
           <h2 className="foot-big">Let&apos;s talk</h2>
           <div className="foot-row">
             <div style={{ display: "grid", gap: 20 }}>
