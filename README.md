@@ -21,7 +21,7 @@ Built with **Next.js 15 (App Router) + TypeScript**, and:
 
 ## Version 1 design
 The original dark editorial design (lime/orange, serif) lives on the **`v1-design`** branch.
-To bring it back: `git checkout v1-design`, or deploy that branch on Vercel.
+To bring it back: `git checkout v1-design` (that branch is the older server version, not yet set up for Hostinger).
 
 ## Speed, SEO, GEO, AIO & CRO
 - **Speed:** 4-second CSS-only loader that never waits on JavaScript; hero never waits on JavaScript; three.js is only downloaded on desktops with a real GPU (phones get a CSS sphere); off-screen animations pause; WebP photo; zero layout shift. Lighthouse (local): desktop performance 100, mobile 85–89, SEO 100.
@@ -53,9 +53,6 @@ npm install
 npm run dev
 ```
 Open http://localhost:3000
-
-## Deploy
-Import this repo on [vercel.com](https://vercel.com) and click Deploy. No config needed.
 
 ## Edit content
 All text lives in `src/lib/data.ts` (experience, skills, awards, certifications, research interests, links).
