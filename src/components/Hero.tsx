@@ -41,7 +41,7 @@ export default function Hero() {
   // On slow devices / repeat visits the hero is simply shown: nothing waits on JS.
   const intro = useRef(false);
   useGSAP(() => {
-    const covered = !matchMedia("(prefers-reduced-motion: reduce)").matches && performance.now() < 3200;
+    const covered = performance.now() < 3200;
     intro.current = covered;
     if (!covered) return;
     gsap.set(".hero-name .ch", { yPercent: 100 });

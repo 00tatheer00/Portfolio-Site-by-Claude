@@ -11,11 +11,22 @@ const ROLES = ["Software Engineer", "Educator", "System Designer", "Mentor"];
 export default function Loader() {
   const { setLoaded } = useApp();
   useEffect(() => {
-    const skip = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const left = skip ? 0 : LOADER_MS - performance.now();
-    if (left <= 0) { setLoaded(true); return; }
+    // Older Safari/Firefox can't animate the CSS counter (@property): count in JS instead.
+    let raf = 0;
+    const pct = document.querySelector<HTMLElement>(".loader-pct");
+    if (pct && !("registerProperty" in CSS)) {
+      pct.classList.add("js");
+      const tick = () => {
+        const t = Math.min(1, Math.max(0, (performance.now() - 100) / 2900));
+        pct.textContent = Math.round((1 - Math.pow(1 - t, 2)) * 100) + "%";
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+    const left = LOADER_MS - performance.now();
+    if (left <= 0) { setLoaded(true); return () => cancelAnimationFrame(raf); }
     const t = setTimeout(() => setLoaded(true), left);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); cancelAnimationFrame(raf); };
   }, [setLoaded]);
 
   return (
