@@ -85,7 +85,9 @@ export function ContactForm() {
             <li><span><b>Remote worldwide</b> or on-site in Peshawar</span></li>
           </ul>
         </div>
-        <form className="form" onSubmit={viaWhatsApp} noValidate>
+        <form className="form" onSubmit={viaWhatsApp} noValidate
+          /* WebMCP declarative tool: lets in-browser agents fill this form (the user still presses send) */
+          {...({ toolname: "contact_tatheer_form", tooldescription: "Prepare an enquiry to S Tatheer Hussain (web project, training, talk). Fills the form and opens WhatsApp with the message; the user confirms sending." } as Record<string, string>)}>
           <fieldset>
             <legend className="mono mute">I&apos;m interested in</legend>
             <div className="opts">{NEEDS.map((n) => <button type="button" key={n} className={need === n ? "on" : ""} aria-pressed={need === n} onClick={() => setNeed(n)}>{n}</button>)}</div>
@@ -94,8 +96,8 @@ export function ContactForm() {
             <legend className="mono mute">Budget (USD)</legend>
             <div className="opts">{BUDGETS.map((b) => <button type="button" key={b} className={budget === b ? "on" : ""} aria-pressed={budget === b} onClick={() => setBudget(b)}>{b}</button>)}</div>
           </fieldset>
-          <label className="field"><span className="mono mute">Your name</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Ali Khan" /></label>
-          <label className="field"><span className="mono mute">About the project</span><textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={4} placeholder="I need a Next.js website for my business / a MERN bootcamp for 30 students…" /></label>
+          <label className="field"><span className="mono mute">Your name</span><input name="name" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Ali Khan" {...({ toolparamdescription: "Sender's full name" } as Record<string, string>)} /></label>
+          <label className="field"><span className="mono mute">About the project</span><textarea name="message" required value={msg} onChange={(e) => setMsg(e.target.value)} rows={4} {...({ toolparamdescription: "What the sender needs: project, training or talk details" } as Record<string, string>)} placeholder="I need a Next.js website for my business / a MERN bootcamp for 30 students…" /></label>
           {err && <p className="form-err" role="alert">{err}</p>}
           <div className="form-actions">
             <button type="submit" className="btn btn-blue">Send on WhatsApp →</button>

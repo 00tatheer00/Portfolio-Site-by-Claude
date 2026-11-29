@@ -1,21 +1,29 @@
 # S Tatheer Hussain
 
-> Software engineer and educator based in Peshawar, Pakistan. Senior Software Developer at Tech4Edges, Visiting Lecturer in Computer Science at the University of Peshawar, and full-stack trainer who has mentored 2,000+ developers. Available for web development projects, technical training and talks.
+> Software engineer and educator based in Peshawar, Pakistan. Senior Software Developer at Tech4Edges, Visiting Lecturer in Computer Science at the University of Peshawar, and full-stack trainer who has mentored 2,000+ developers. Available for web development projects, technical training and talks, on-site in Peshawar or remote worldwide.
 
-- Website: https://tatheerii.com
-- Contact: https://tatheerii.com/#contact
-- LinkedIn: https://www.linkedin.com/in/tatheer-hussain
-- GitHub: https://github.com/00tatheer00
-- Projects: https://tatheer-projects.vercel.app/
+Every page below is also available as Markdown: request it with `Accept: text/markdown`, or use the `.md` links. Content use is governed by the Content-Signal in [robots.txt](https://tatheerii.com/robots.txt): search=yes, ai-input=yes, ai-train=no.
 
-## Key facts
-- Location: Peshawar, Khyber Pakhtunkhwa, Pakistan (also works remotely worldwide)
-- Current roles: Senior Software Developer (Tech4Edges, since Jun 2025); Visiting Lecturer, Dept. of Computer Science, University of Peshawar, Institute of Health Sciences (since Sep 2025); Full Stack PHP Trainer (Arfa Karim Technology Incubator, since Jul 2025); Tech Manager (Peaks & Plans Tours and Travels, since May 2025); Full Stack Development Trainer (Saylani Mass IT Training Peshawar, since Jan 2024)
-- Past roles: Advanced Web Application Trainer (NAVTTC, 2025); Senior Web & Mobile Application Trainer (EncoderBytes, 2025); Graphics & Web Specialist (Daastan Club and Travels, 2024–2025)
-- Education: BS Computer Science, University of Peshawar (2020–2024)
-- Stack: React, Next.js, TypeScript, JavaScript, Node.js, Express, PHP, Laravel, MongoDB, PostgreSQL, MySQL, SQLite, Firebase, Supabase, AWS, Vercel, Docker, Git, CI/CD
-- Services: full-stack web development, system design, cloud deployment, technical training and bootcamps, university teaching, curriculum design, conference and workshop talks
-- Awards: Best Teacher Appreciation Award, SMIT International (2025); Runner-Up, Speed Programming Competition; Hackathon Prize Winner, Coding Night (SMIT Peshawar); University Panelist, UET Peshawar; FSc Scholarship
-- Certifications: Meta Front-End Developer Professional (2024); Certified MERN Stack Developer, Saylani (2024); Full-Stack Web Development, freeCodeCamp (2025); PHP & Laravel Development, NAVTTC (2025); MERN Stack Development, EncoderBytes (2023)
-- Speaker at: University of Peshawar, Islamia College University, UET Peshawar, Agriculture University Peshawar
-- Research interests: AI & machine learning, software engineering, distributed & cloud computing, web application security, intelligent education technology, human–computer interaction, software architecture
+## Pages
+
+- [Home](https://tatheerii.com/index.md): Full profile in one page: services, experience, skills, awards, certifications, research interests, FAQ and contact
+- [About](https://tatheerii.com/about.md): Biography, roles, education and recognition
+- [Contact](https://tatheerii.com/contact.md): WhatsApp, email, LinkedIn and GitHub; what to ask for
+- [Terms of Use](https://tatheerii.com/terms.md): Rules for using the site and its content
+- [Privacy Policy](https://tatheerii.com/privacy.md): No cookies or tracking; how contact messages are handled
+
+## Agent access
+
+- [MCP Server Card](https://tatheerii.com/.well-known/mcp/server-card.json): Describes the read-only MCP server at https://tatheerii.com/mcp (Streamable HTTP, no auth)
+- [MCP endpoint](https://tatheerii.com/mcp): Tools: get_profile, list_services, list_experience, get_skills, search_faq, contact_tatheer (prepares a message, never sends it)
+- [Sitemap](https://tatheerii.com/sitemap.xml): All public URLs
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/tatheer-hussain): Professional profile
+- [GitHub](https://github.com/00tatheer00): Code
+- [Projects](https://tatheer-projects.vercel.app/): Project showcase
+
+## Optional
+
+- [Key facts](https://tatheerii.com/about.md): Current roles: Senior Software Developer (Tech4Edges, since Jun 2025); Visiting Lecturer, University of Peshawar IHS (since Sep 2025); Full Stack Trainer at Saylani Mass IT Training (since Jan 2024) and Arfa Karim Technology Incubator (since Jul 2025); Tech Manager, Peaks & Plans Tours and Travels (since May 2025). BS Computer Science, University of Peshawar (2020–2024). Best Teacher Appreciation Award, SMIT International (2025).

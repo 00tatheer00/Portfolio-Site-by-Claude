@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -341,6 +342,9 @@ export function Footer() {
           </div>
         </div>
         <div className="wrap">
+          <nav className="foot-site mono" aria-label="Site">
+            <Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><a href="/llms.txt">llms.txt</a>
+          </nav>
           <div className="foot-meta mono">
             <span>© 2026 S Tatheer Hussain</span>
             <span>Peshawar · {time} PKT</span>

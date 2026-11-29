@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { SITE, FAQ } from "@/lib/site";
-import { PROFILE, EXPERIENCE, CERTS, WINS, STACK } from "@/lib/data";
+import { PROFILE, EXPERIENCE, CERTS, WINS, STACK, SERVICES } from "@/lib/data";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: "variable", axes: ["wdth"], variable: "--f-display", display: "swap" });
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   category: "technology",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "profile",
@@ -103,21 +103,41 @@ const jsonLd = {
       url: SITE.url,
       name: SITE.name,
       inLanguage: "en",
-      publisher: { "@id": personId },
+      publisher: { "@id": `${SITE.url}/#organization` },
+      about: { "@id": personId },
     },
     {
-      "@type": "ProfessionalService",
-      "@id": `${SITE.url}/#service`,
-      name: `${SITE.name}: Web Development & Tech Training`,
+      // The business: Tatheer's independent web-development & training practice.
+      "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      alternateName: "Tatheer: Web Development & Tech Training",
       url: SITE.url,
-      image: `${SITE.url}/opengraph-image.jpg`,
-      provider: { "@id": personId },
-      areaServed: [{ "@type": "City", name: "Peshawar" }, { "@type": "Country", name: "Pakistan" }, "Worldwide (remote)"],
-      address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressRegion: "Khyber Pakhtunkhwa", addressCountry: "PK" },
-      geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+      logo: { "@type": "ImageObject", url: `${SITE.url}/icon.png`, width: 512, height: 512 },
+      image: [`${SITE.url}/opengraph-image.jpg`, `${SITE.url}/tatheer.jpg`],
+      description: "Independent full-stack web development, system design and technical training by S Tatheer Hussain, based in Peshawar, Pakistan and serving clients worldwide.",
+      founder: { "@id": personId },
+      employee: { "@id": personId },
       email: PROFILE.email,
       telephone: PROFILE.phone,
-      serviceType: ["Full-stack web development", "System design", "Technical training", "Curriculum design", "Tech talks"],
+      priceRange: "$$",
+      currenciesAccepted: "USD, PKR",
+      address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressRegion: "Khyber Pakhtunkhwa", addressCountry: "PK" },
+      geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${SITE.geo.lat},${SITE.geo.lng}`,
+      areaServed: [{ "@type": "City", name: "Peshawar" }, { "@type": "Country", name: "Pakistan" }, { "@type": "Place", name: "Worldwide (remote)" }],
+      contactPoint: [
+        { "@type": "ContactPoint", contactType: "sales", email: PROFILE.email, telephone: PROFILE.phone, url: `${SITE.url}/contact`, availableLanguage: ["English", "Urdu"], areaServed: "Worldwide" },
+        { "@type": "ContactPoint", contactType: "customer support", email: PROFILE.email, url: `${SITE.url}/contact`, availableLanguage: ["English", "Urdu"] },
+      ],
+      knowsAbout: ["Web development", "Next.js", "Node.js", "Laravel", "System design", "Technical training", "Curriculum design"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: SERVICES.map((sv) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: sv.t, description: sv.d, provider: { "@id": `${SITE.url}/#organization` } } })),
+      },
+      sameAs,
+      publishingPrinciples: `${SITE.url}/terms`,
     },
     {
       "@type": "FAQPage",

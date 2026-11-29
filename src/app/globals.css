@@ -371,3 +371,28 @@ html.no-loader .loader { display: none; }
   .mail-btn { font-size: 20px; flex-wrap: wrap; }
   .talk { width: 132px; font-size: 17px; }
 }
+
+/* ---------- INFO PAGES (about / contact / terms / privacy) ---------- */
+.foot-site { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; }
+.foot-site a { opacity: .85; } .foot-site a:hover { opacity: 1; text-decoration: underline; }
+.info-nav { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.info-nav .wrap, .info-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.info-nav nav { display: flex; align-items: center; gap: 22px; font-weight: 500; }
+.info-nav nav a[aria-current] { color: var(--blue); }
+.info { padding: clamp(56px, 9vw, 120px) 0; }
+.info .h2 { margin-top: 24px; }
+.info-intro { font-size: clamp(19px, 2vw, 24px); line-height: 1.5; max-width: 760px; margin-top: 28px; }
+.info-body { max-width: 760px; margin-top: 40px; font-size: 17px; line-height: 1.7; }
+.info-body h2 { font-family: var(--display); font-weight: 600; font-stretch: 90%; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; margin: 44px 0 10px; }
+.info-body ul { padding-left: 20px; display: grid; gap: 8px; }
+.info-body p { margin: 0 0 16px; }
+.info-body .btn { margin-top: 24px; }
+.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.cc { display: grid; gap: 8px; padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); transition: border-color .3s, transform .3s; }
+.cc strong { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.01em; word-break: break-all; }
+.cc:hover { border-color: var(--blue); transform: translateY(-2px); }
+.info-foot { border-top: 1px solid var(--line); padding: 24px 0; font-size: 14px; color: var(--mute); }
+.info-foot nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.info-foot nav a:hover { color: var(--fg); }
+@media (max-width: 640px) { .contact-cards { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .info-nav nav { gap: 14px; font-size: 15px; } .info-nav .btn { padding: 10px 16px; font-size: 14px; } .info-nav .wrap { flex-wrap: nowrap; } }

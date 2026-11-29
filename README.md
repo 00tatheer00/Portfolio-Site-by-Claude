@@ -25,24 +25,30 @@ To bring it back: `git checkout v1-design` (that branch is the older server vers
 
 ## Speed, SEO, GEO, AIO & CRO
 - **Speed:** 4-second CSS-only loader that never waits on JavaScript; hero never waits on JavaScript; three.js is only downloaded on desktops with a real GPU (phones get a CSS sphere); off-screen animations pause; WebP photo; zero layout shift. Lighthouse (local): desktop performance 100, mobile 85–89, SEO 100.
-- **SEO:** title/description/canonical/Open Graph/Twitter cards, generated share image (`src/app/opengraph-image.jpg`), favicon + app icons, `sitemap.xml`, `robots.txt`, web manifest, semantic headings, security headers and redirects via `.htaccess`.
+- **SEO:** title/description/canonical/Open Graph/Twitter cards, generated share image (`src/app/opengraph-image.jpg`), favicon + app icons, `sitemap.xml`, `robots.txt`, web manifest, semantic headings, security headers and www → apex redirect.
 - **Structured data (JSON-LD):** Person, ProfilePage, WebSite, ProfessionalService (with Peshawar geo), FAQPage.
 - **GEO / AIO (AI search):** `robots.txt` explicitly welcomes GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others; `/llms.txt` gives AI assistants a clean fact sheet; FAQ answers are always in the HTML; geo meta tags for Peshawar.
 - **CRO:** Hire me / WhatsApp buttons in the hero, "Trusted by" row, FAQ, contact form that sends a ready-made message to WhatsApp or email (no backend needed), floating WhatsApp button.
 
 ## Deploy to Hostinger (tatheerii.com)
-The project works on Hostinger in two ways.
+The site runs as a **Hostinger Node.js app** (hPanel → Websites → Node.js app). A server is required for the agent features below.
+- Connect this GitHub repo (auto-deploys on every push), **or** upload a ZIP of the source code (`package.json` at its root, no `node_modules`/`.next`).
+- Framework: **Next.js** · Node **20 or 22** · Build: `npm run build` · Start: `npm start`.
+- After it's live: make sure SSL is active, then submit `https://tatheerii.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-### Option A: Hostinger Node.js app (hPanel "Websites → Add website → Node.js app")
-- Connect this GitHub repo (auto-deploys on every push), **or** upload a ZIP of the source code (must contain `package.json` at its root, no `node_modules`/`.next`).
-- Framework: **Next.js** · Node version: **20 or 22** · Build command: `npm run build` · Start command: `npm start` · Output/root: default.
-- Then point `tatheerii.com` to the app in hPanel.
+## Agent-ready
+| What | Where |
+| --- | --- |
+| Content Signals | `/robots.txt` → `Content-Signal: search=yes, ai-input=yes, ai-train=no` |
+| Organization / LocalBusiness schema | JSON-LD in `src/app/layout.tsx` |
+| About, Contact, Terms, Privacy | `/about`, `/contact`, `/terms`, `/privacy` (linked in the footer) |
+| llms.txt | `/llms.txt` (title, summary, sections of Markdown links) |
+| Markdown for agents | `Accept: text/markdown` on any page (`src/middleware.ts`), or `/index.md`, `/about.md`, … |
+| Link header | Homepage advertises llms.txt, Markdown, MCP card and sitemap (`next.config.ts`) |
+| WebMCP | `src/components/WebMCP.tsx` registers tools via `navigator.modelContext`; the contact form carries `toolname`/`tooldescription` |
+| MCP server | `POST /mcp` (Streamable HTTP, read-only), card at `/.well-known/mcp/server-card.json` |
 
-### Option B: Plain static hosting (public_html)
-- `npm run build:static`, then upload everything *inside* `out/` (including the hidden `.htaccess`) into `public_html`.
-- Or automatically: `.github/workflows/deploy-hostinger.yml` builds and uploads over FTP on every push once these GitHub repo secrets exist: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (hPanel → Files → FTP Accounts).
-
-**After it's live:** make sure SSL is active for `tatheerii.com`, then submit `https://tatheerii.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+All agent text and tools come from `src/lib/agent.ts`, which builds on `src/lib/data.ts`, so editing the data updates the site, Markdown, MCP and WebMCP together.
 
 ## Your photo
 Your portrait lives at **`public/tatheer.jpg`**. Replace that file to change it.
