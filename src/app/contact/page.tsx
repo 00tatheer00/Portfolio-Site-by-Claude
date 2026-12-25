@@ -21,6 +21,7 @@ const contactJsonLd = {
       description: metadata.description,
       inLanguage: "en",
       dateModified: "2026-12-25",
+      isPartOf: { "@id": `${SITE.url}/#website` },
       about: { "@id": `${SITE.url}/#person` },
     },
     {

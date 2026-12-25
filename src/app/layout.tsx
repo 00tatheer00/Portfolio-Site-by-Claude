@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 };
 
 const sameAs = Object.entries(PROFILE.links)
-  .filter(([k, v]) => k !== "whatsapp" && typeof v === "string" && v.startsWith("http"))
+  .filter(([k, v]) => k !== "whatsapp" && k !== "projects" && typeof v === "string" && v.startsWith("http"))
   .map(([, v]) => v);
 const personId = `${SITE.url}/#person`;
 
@@ -65,7 +65,7 @@ const jsonLd = {
       alternateName: ["S Tatheer Hussain", "Tatheer Hussain", "Tatheer"],
       url: `${SITE.url}/`,
       image: `${SITE.url}${PROFILE.photo}`,
-      email: `mailto:${PROFILE.email}`,
+      email: PROFILE.email,
       telephone: PROFILE.phone,
       jobTitle: ["Software Engineer", "Technology Educator", "Founder & CEO", "Managing Director", "Visiting Lecturer"],
       description: SITE.longDescription,
@@ -77,7 +77,7 @@ const jsonLd = {
         { "@type": "Organization", name: "Saylani Mass IT Training" },
       ],
       alumniOf: { "@type": "CollegeOrUniversity", name: "University of Peshawar" },
-      award: WINS.map((w) => `${w.h} (${w.k})`),
+      award: WINS.filter((w) => w.award).map((w) => `${w.h} (${w.k})`),
       knowsAbout: [...STACK.flatMap(([, , s]) => s), "Software Engineering", "System Design", "Technology Education", "Curriculum Design", "Artificial Intelligence", "Web Application Security"],
       knowsLanguage: ["English", "Urdu"],
       address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressRegion: "Khyber Pakhtunkhwa", addressCountry: "PK" },
@@ -100,7 +100,6 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
       name: "Tech4Edges®",
-      url: `${SITE.url}/`,
       description: "Software engineering and digital product company founded and led by S. Tatheer Hussain.",
       founder: { "@id": personId },
       employee: { "@id": personId },

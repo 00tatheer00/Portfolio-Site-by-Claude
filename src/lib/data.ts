@@ -98,14 +98,14 @@ export const STACK: [string, string, string[]][] = [
 ];
 
 export const WINS = [
-  { k: "Connected Pakistan Awards · CPCX 2026", h: "Educationist of the Year 2026", s: "Honoured at the Connected Pakistan Awards (CPCX 2026)." },
-  { k: "SMIT International · 2025", h: "Best Teacher Appreciation Award", s: "Recognised for teaching excellence across the Saylani network." },
+  { k: "Connected Pakistan Awards · CPCX 2026", h: "Educationist of the Year 2026", s: "Honoured at the Connected Pakistan Awards (CPCX 2026).", award: true },
+  { k: "SMIT International · 2025", h: "Best Teacher Appreciation Award", s: "Recognised for teaching excellence across the Saylani network.", award: true },
   { k: "Impact", h: "2,000+ Developers Mentored", s: "Full-stack web development, from zero to employable." },
   { k: "Speaker", h: "Conferences, Seminars & Workshops", s: "University of Peshawar · Islamia College · UET · Agriculture University Peshawar" },
   { k: "UET Peshawar", h: "University Panelist", s: "Invited to judge and evaluate student work." },
-  { k: "Competition", h: "Runner-Up, Speed Programming", s: "Fast, correct and calm under pressure." },
-  { k: "SMIT Peshawar", h: "Hackathon Prize Winner", s: "Coding Night." },
-  { k: "Academic", h: "FSc Scholarship Recipient", s: "Merit-based scholarship." },
+  { k: "Competition", h: "Runner-Up, Speed Programming", s: "Fast, correct and calm under pressure.", award: true },
+  { k: "SMIT Peshawar", h: "Hackathon Prize Winner", s: "Coding Night.", award: true },
+  { k: "Academic", h: "FSc Scholarship Recipient", s: "Merit-based scholarship.", award: true },
 ];
 
 export const CERTS: [string, string, string][] = [

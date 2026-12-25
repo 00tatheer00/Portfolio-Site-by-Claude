@@ -13,6 +13,7 @@ const homeJsonLd = {
       description: SITE.description,
       inLanguage: "en",
       dateModified: "2026-12-25",
+      isPartOf: { "@id": `${SITE.url}/#website` },
       mainEntity: { "@id": `${SITE.url}/#person` },
       primaryImageOfPage: { "@type": "ImageObject", url: `${SITE.url}${PROFILE.photo}` },
     },
