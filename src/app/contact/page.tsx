@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact S. Tatheer Hussain (Educationist of the Year 2026) for software engineering, Tech4Edges® web projects, EEST training, or talks. Peshawar, Pakistan & remote.",
+  description: "Contact S. Tatheer Hussain (Educationist of the Year 2026) for software engineering, Tech4Edges® projects, EEST training, or talks. Peshawar & remote.",
   alternates: { canonical: "/contact", types: { "text/markdown": "/contact.md" } },
 };
 

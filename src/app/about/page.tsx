@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About S. Tatheer Hussain: Educationist of the Year 2026 (CPCX 2026), Software Engineer, Technology Educator, Founder & CEO of Tech4Edges®, Managing Director of EEST, and University of Peshawar lecturer.",
+    "About S. Tatheer Hussain — Educationist of the Year 2026, Software Engineer, Tech4Edges® CEO, EEST Managing Director & University of Peshawar lecturer.",
   alternates: { canonical: "/about", types: { "text/markdown": "/about.md" } },
 };
 

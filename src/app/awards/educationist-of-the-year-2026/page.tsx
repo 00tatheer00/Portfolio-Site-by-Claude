@@ -7,7 +7,7 @@ import { PRIMARY_AWARD } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${PRIMARY_AWARD.title} — ${PRIMARY_AWARD.event}`,
+  title: "Educationist of the Year 2026 (CPCX)",
   description:
     "S. Tatheer Hussain was honoured with the Educationist of the Year 2026 award at the Connected Pakistan Awards (CPCX 2026).",
   alternates: {

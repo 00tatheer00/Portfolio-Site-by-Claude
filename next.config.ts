@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,
-  images: { unoptimized: true }, // pre-optimised files in /public (tatheer.webp); no image server needed
+  images: { formats: ["image/avif", "image/webp"] }, // serve responsive AVIF/WebP via Vercel Image Optimization
   experimental: { optimizePackageImports: ["framer-motion", "gsap"] },
   ...(isStatic
     ? {}
