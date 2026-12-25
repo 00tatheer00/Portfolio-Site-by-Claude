@@ -9,10 +9,12 @@ export const dynamic = "force-static";
 const SIGNAL = "search=yes, ai-input=yes, ai-train=no";
 
 const AI_BOTS = [
-  "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
-  "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot",
+  "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+  "PerplexityBot", "Perplexity-User", "Applebot-Extended", "Bingbot", "CCBot",
   "Meta-ExternalAgent", "Amazonbot", "DuckAssistBot", "YouBot", "cohere-ai", "MistralAI-User",
 ];
+
+const DISALLOWED_BOTS = ["GPTBot", "Google-Extended"];
 
 export function GET() {
   const body = `# robots.txt for ${SITE.url}
@@ -29,6 +31,10 @@ Disallow: /api/
 ${AI_BOTS.map((b) => `User-Agent: ${b}`).join("\n")}
 Content-Signal: ${SIGNAL}
 Allow: /
+Disallow: /api/
+
+${DISALLOWED_BOTS.map((b) => `User-Agent: ${b}`).join("\n")}
+Disallow: /
 
 Sitemap: ${SITE.url}/sitemap.xml
 `;
