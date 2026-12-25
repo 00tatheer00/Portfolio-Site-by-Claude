@@ -39,6 +39,7 @@ export const metadata: Metadata = {
   other: {
     "geo.region": SITE.geo.region,
     "geo.placename": SITE.geo.placename,
+    "msvalidate.01": "12A993B7503987A0CC955325EEE40ABE",
   },
 };
 
