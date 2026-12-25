@@ -46,7 +46,7 @@ export default function Hero() {
     intro.current = covered;
     if (!covered) return;
     gsap.set(".hero-name .ch", { yPercent: 100 });
-    gsap.set(".hero-up", { y: 30, opacity: 0 });
+    gsap.set(".hero-up", { opacity: 0 });
     gsap.set(".photo", { scale: 0.85, rotation: -14 });
   }, { scope: root });
 
@@ -66,7 +66,7 @@ export default function Hero() {
     if (intro.current) {
       const tl = gsap.timeline();
       tl.to(".hero-name .ch", { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.035 })
-        .to(".hero-up", { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.05 }, 0.1)
+        .to(".hero-up", { opacity: 1, duration: 0.7, ease: "expo.out", stagger: 0.04, clearProps: "opacity" }, 0.1)
         .to(".photo", { scale: 1, rotation: -6, duration: 1, ease: "back.out(1.6)", clearProps: "transform" }, 0.25);
     }
 
