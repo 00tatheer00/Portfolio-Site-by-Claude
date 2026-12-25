@@ -26,7 +26,6 @@ const awardJsonLd = {
       name: `${PRIMARY_AWARD.title} | ${SITE.name}`,
       description: PRIMARY_AWARD.summary,
       inLanguage: "en",
-      dateModified: "2026-12-25",
       isPartOf: { "@id": `${SITE.url}/#website` },
       about: { "@id": `${SITE.url}/#person` },
       primaryImageOfPage: { "@type": "ImageObject", url: `${SITE.url}${PRIMARY_AWARD.stageImage}` },
