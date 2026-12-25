@@ -21,9 +21,13 @@
 @property --mute { syntax: "<color>"; inherits: true; initial-value: #5C5851; }
 @property --line { syntax: "<color>"; inherits: true; initial-value: rgba(14,14,17,.12); }
 @property --card { syntax: "<color>"; inherits: true; initial-value: #FBF9F4; }
-/* Light values are the default; the dark/light blend is tweened in JS (Providers.tsx) on <body>
-   so it is smooth on every browser and every phone setting. */
-body { --bg: #F3EFE7; --fg: #0E0E11; --mute: #5C5851; --line: rgba(14,14,17,.12); --card: #FBF9F4; }
+/* Light values are the default; dark values apply via body[data-theme="dark"] and
+   interpolate smoothly using registered CSS @property transitions (zero JS per-frame jank). */
+body {
+  --bg: #F3EFE7; --fg: #0E0E11; --mute: #5C5851; --line: rgba(14,14,17,.12); --card: #FBF9F4;
+  transition: --bg .75s cubic-bezier(.22, 1, .36, 1), --fg .75s cubic-bezier(.22, 1, .36, 1), --mute .75s cubic-bezier(.22, 1, .36, 1), --line .75s cubic-bezier(.22, 1, .36, 1), --card .75s cubic-bezier(.22, 1, .36, 1), background-color .75s cubic-bezier(.22, 1, .36, 1), color .75s cubic-bezier(.22, 1, .36, 1);
+}
+body[data-theme="dark"] { --bg: #0E0E11; --fg: #F3EFE7; --mute: #8E8A82; --line: rgba(243,239,231,.13); --card: #18181D; }
 * { box-sizing: border-box; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

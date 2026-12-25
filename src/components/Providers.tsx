@@ -6,16 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const THEMES = {
-  light: { "--bg": "#F3EFE7", "--fg": "#0E0E11", "--mute": "#6E6A63", "--line": "rgba(14,14,17,0.12)", "--card": "#FBF9F4" },
-  dark: { "--bg": "#0E0E11", "--fg": "#F3EFE7", "--mute": "#8E8A82", "--line": "rgba(243,239,231,0.13)", "--card": "#18181D" },
-};
-/** Blend the page colours with GSAP: one tween on <body>, every element reads the variables,
- *  so the whole page fades together on every browser (no reliance on CSS @property support). */
 function setTheme(name: "light" | "dark") {
   if (document.body.dataset.theme === name) return;
   document.body.dataset.theme = name;
-  gsap.to(document.body, { ...THEMES[name], duration: 1.1, ease: "power2.inOut", overwrite: true });
 }
 
 type Ctx = { loaded: boolean; setLoaded: (v: boolean) => void; lenis: React.RefObject<Lenis | null> };
@@ -43,14 +36,32 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!loaded) return;
     lenis.current?.start();
-    // Page background follows the section in the middle of the viewport
-    const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-theme-section]")).map((el) =>
-      ScrollTrigger.create({
-        trigger: el, start: "top 50%", end: "bottom 50%",
-        onToggle: (s) => { if (s.isActive) setTheme(el.dataset.themeSection as "light" | "dark"); },
-      }));
+
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-theme-section]"));
+    let rafId = 0;
+    const syncTheme = () => {
+      rafId = 0;
+      const mid = window.innerHeight * 0.5;
+      for (const el of sections) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= mid && r.bottom >= mid) {
+          setTheme((el.dataset.themeSection as "light" | "dark") || "light");
+          return;
+        }
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(syncTheme);
+    };
+    syncTheme();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     ScrollTrigger.refresh();
-    return () => triggers.forEach((t) => t.kill());
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [loaded]);
 
   return <C.Provider value={{ loaded, setLoaded, lenis }}>{children}</C.Provider>;
