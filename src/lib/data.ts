@@ -35,8 +35,8 @@ export const PRIMARY_AWARD = {
   imageAlt: "S. Tatheer Hussain holding the Educationist of the Year 2026 trophy at Connected Pakistan Awards (CPCX 2026)",
   stageImage: "/awards/educationist-of-the-year-2026-stage.jpg",
   stageImageAlt: "S. Tatheer Hussain receiving the Educationist of the Year 2026 award on stage at CPCX Awards 2026",
-  /** Set to the official Connected Pakistan / CPCX 2026 verification URL once confirmed. */
-  verificationUrl: "",
+  /** Official Connected Pakistan / CPCX 2026 verification URL. */
+  verificationUrl: "https://people.connectedpakistan.pk/awards/connected-pakistan-award-2026/educationist-of-the-year",
   summary:
     "Honoured with the Educationist of the Year 2026 award at the Connected Pakistan Awards (CPCX 2026).",
 };
