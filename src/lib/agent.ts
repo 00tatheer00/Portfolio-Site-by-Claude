@@ -61,7 +61,7 @@ export const PRIVACY: { h: string; p: string }[] = [
   { h: "Summary", p: "This site does not use cookies, does not run advertising or third-party analytics, and does not store the messages you write in the contact form on any server." },
   { h: "The contact form", p: "When you press “Send on WhatsApp” or “Send by email”, your browser opens WhatsApp or your email app with your message pre-filled. Nothing is sent until you send it yourself, and the message then goes directly to me through that service." },
   { h: "What I do with your message", p: "I use your name, contact details and message only to reply to you and discuss the work you asked about. I do not sell or share it, and I delete it on request." },
-  { h: "Server logs", p: "Like most websites, the hosting provider (Hostinger) keeps standard technical logs such as IP address, browser type and the pages requested, for security and reliability." },
+  { h: "Server logs", p: "Like most websites, the hosting provider (Vercel) keeps standard technical logs such as IP address, browser type and the pages requested, for security and reliability." },
   { h: "Your rights and contact", p: `To ask what I hold about you, or to have it deleted, email ${PROFILE.email}.` },
 ];
 

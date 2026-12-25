@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Runs as a Node.js app (Hostinger Node.js hosting): `npm run build` + `npm start`.
+ * Runs as a Next.js Node.js/serverless app on Vercel: `npm run build` + `npm start`.
  * A server is required for the agent features: Markdown content negotiation (src/middleware.ts),
  * the MCP endpoint (/mcp) and the response headers below.
  */

@@ -30,10 +30,9 @@ To bring it back: `git checkout v1-design` (that branch is the older server vers
 - **GEO / AIO (AI search):** `robots.txt` explicitly welcomes GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others; `/llms.txt` gives AI assistants a clean fact sheet; FAQ answers are always in the HTML; geo meta tags for Peshawar.
 - **CRO:** Hire me / WhatsApp buttons in the hero, "Trusted by" row, FAQ, contact form that sends a ready-made message to WhatsApp or email (no backend needed), floating WhatsApp button.
 
-## Deploy to Hostinger (tatheeri.com)
-The site runs as a **Hostinger Node.js app** (hPanel → Websites → Node.js app). A server is required for the agent features below.
-- Connect this GitHub repo (auto-deploys on every push), **or** upload a ZIP of the source code (`package.json` at its root, no `node_modules`/`.next`).
-- Framework: **Next.js** · Node **20 or 22** · Build: `npm run build` · Start: `npm start`.
+## Deploy to Vercel (tatheeri.com)
+The site deploys on **Vercel** connected to this GitHub repository (`main` branch auto-deploys on every push). The domain (`tatheeri.com`) DNS is managed on Hostinger.
+- Framework: **Next.js** · Node **20 or 22** · Build: `npm run build` · Output: Next.js default.
 - After it's live: make sure SSL is active, then submit `https://tatheeri.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Agent-ready
