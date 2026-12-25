@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: `${PRIMARY_AWARD.title} — ${PRIMARY_AWARD.event}`,
   description:
-    "S. Tatheer Hussain was honoured with Educationist of the Year 2026 at the Connected Pakistan Awards (CPCX 2026) for software engineering education and mentoring 2,000+ developers.",
+    "S. Tatheer Hussain was honoured with the Educationist of the Year 2026 award at the Connected Pakistan Awards (CPCX 2026).",
   alternates: {
     canonical: PRIMARY_AWARD.slug,
     types: { "text/markdown": `${PRIMARY_AWARD.slug}.md` },

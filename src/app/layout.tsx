@@ -104,7 +104,6 @@ const jsonLd = {
       founder: { "@id": personId },
       employee: { "@id": personId },
       email: PROFILE.email,
-      sameAs,
     },
   ],
 };
