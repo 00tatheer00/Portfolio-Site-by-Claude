@@ -50,8 +50,8 @@ export default function EducationistAwardPage() {
       aside={
         <div className="info-stat-pill">
           <span className="mono mute">Connected Pakistan Awards</span>
-          <strong>Won by 2,105 votes</strong>
-          <span className="mono mute">Out of 9,406 public votes · CPCX 2026</span>
+          <strong>{PRIMARY_AWARD.title}</strong>
+          <span className="mono mute">CPCX {PRIMARY_AWARD.year} · {PRIMARY_AWARD.recipient}</span>
         </div>
       }
     >

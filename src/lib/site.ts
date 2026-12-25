@@ -8,7 +8,7 @@ export const SITE = {
   longDescription:
     "S. Tatheer Hussain is Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026), a Software Engineer, Technology Educator, Founder & CEO of Tech4Edges®, Managing Director of Emerging Edge School of Technology (EEST), Tech Manager at Peaks & Plans, and Visiting Lecturer in Computer Science at the University of Peshawar. He builds scalable web systems and has mentored 2,000+ developers.",
   locale: "en_US",
-  geo: { region: "PK-KP", placename: "Peshawar", lat: 34.0151, lng: 71.5249 },
+  geo: { region: "PK-KP", placename: "Peshawar" },
   keywords: [
     "S. Tatheer Hussain", "S Tatheer Hussain", "Tatheer Hussain", "Educationist of the Year 2026",
     "Connected Pakistan Awards", "CPCX 2026", "Tech4Edges", "Emerging Edge School of Technology", "EEST",
@@ -27,7 +27,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Who is S. Tatheer Hussain?",
     a: "S. Tatheer Hussain is Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026), a Software Engineer, Technology Educator, Founder & CEO of Tech4Edges®, Managing Director of Emerging Edge School of Technology (EEST), Tech Manager at Peaks & Plans, and Visiting Lecturer in Computer Science at the University of Peshawar. He has mentored more than 2,000 developers." },
   { q: "What is the Educationist of the Year 2026 award?",
-    a: "Educationist of the Year 2026 is a recognition awarded to S. Tatheer Hussain at the Connected Pakistan Awards (CPCX 2026) for his contributions to software engineering education, industry-aligned curriculum design, and mentoring 2,000+ developers." },
+    a: "Educationist of the Year 2026 is an award presented to S. Tatheer Hussain at the Connected Pakistan Awards (CPCX 2026)." },
   { q: "What do Tech4Edges® and EEST do?",
     a: "Tech4Edges® is a software engineering and digital product company founded and led by S. Tatheer Hussain, building scalable web applications and systems. Emerging Edge School of Technology (EEST) is a technology education institute where he serves as Managing Director, focused on practical software development and career-ready training." },
   { q: "What services does S. Tatheer Hussain offer?",

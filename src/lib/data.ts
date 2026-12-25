@@ -38,7 +38,7 @@ export const PRIMARY_AWARD = {
   /** Set to the official Connected Pakistan / CPCX 2026 verification URL once confirmed. */
   verificationUrl: "",
   summary:
-    "Recognised as Educationist of the Year 2026 at the Connected Pakistan Awards (CPCX 2026) for his impact in software engineering education, technical curriculum design, and mentoring 2,000+ developers across Pakistan.",
+    "Honoured with the Educationist of the Year 2026 award at the Connected Pakistan Awards (CPCX 2026).",
 };
 
 export const ROTATE: Record<Mode, string[]> = {
@@ -98,7 +98,7 @@ export const STACK: [string, string, string[]][] = [
 ];
 
 export const WINS = [
-  { k: "Connected Pakistan Awards · CPCX 2026", h: "Educationist of the Year 2026", s: "National recognition at Connected Pakistan Awards (CPCX 2026) for technology education and developer mentorship." },
+  { k: "Connected Pakistan Awards · CPCX 2026", h: "Educationist of the Year 2026", s: "Honoured at the Connected Pakistan Awards (CPCX 2026)." },
   { k: "SMIT International · 2025", h: "Best Teacher Appreciation Award", s: "Recognised for teaching excellence across the Saylani network." },
   { k: "Impact", h: "2,000+ Developers Mentored", s: "Full-stack web development, from zero to employable." },
   { k: "Speaker", h: "Conferences, Seminars & Workshops", s: "University of Peshawar · Islamia College · UET · Agriculture University Peshawar" },

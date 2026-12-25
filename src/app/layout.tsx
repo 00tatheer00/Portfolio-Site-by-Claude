@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/lib/site";
-import { PROFILE, EXPERIENCE, CERTS, WINS, STACK, SERVICES } from "@/lib/data";
+import { PROFILE, EXPERIENCE, WINS, STACK } from "@/lib/data";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: "variable", axes: ["wdth"], variable: "--f-display", display: "swap" });
@@ -39,8 +39,6 @@ export const metadata: Metadata = {
   other: {
     "geo.region": SITE.geo.region,
     "geo.placename": SITE.geo.placename,
-    "geo.position": `${SITE.geo.lat};${SITE.geo.lng}`,
-    ICBM: `${SITE.geo.lat}, ${SITE.geo.lng}`,
   },
 };
 
@@ -71,19 +69,18 @@ const jsonLd = {
       jobTitle: ["Software Engineer", "Technology Educator", "Founder & CEO", "Managing Director", "Visiting Lecturer"],
       description: SITE.longDescription,
       worksFor: [
-        { "@type": "Organization", name: "Tech4Edges®" },
+        { "@id": `${SITE.url}/#organization` },
         { "@type": "EducationalOrganization", name: "Emerging Edge School of Technology (EEST)" },
         { "@type": "CollegeOrUniversity", name: "University of Peshawar", url: "https://www.uop.edu.pk" },
         { "@type": "Organization", name: "Peaks & Plans Tours and Travels" },
         { "@type": "Organization", name: "Saylani Mass IT Training" },
       ],
       alumniOf: { "@type": "CollegeOrUniversity", name: "University of Peshawar" },
-      hasCredential: CERTS.map(([y, t, o]) => ({ "@type": "EducationalOccupationalCredential", name: t, recognizedBy: { "@type": "Organization", name: o }, dateCreated: y })),
       award: WINS.map((w) => `${w.h} (${w.k})`),
       knowsAbout: [...STACK.flatMap(([, , s]) => s), "Software Engineering", "System Design", "Technology Education", "Curriculum Design", "Artificial Intelligence", "Web Application Security"],
       knowsLanguage: ["English", "Urdu"],
       address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressRegion: "Khyber Pakhtunkhwa", addressCountry: "PK" },
-      homeLocation: { "@type": "Place", name: "Peshawar, Pakistan", geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng } },
+      homeLocation: { "@type": "Place", name: "Peshawar, Pakistan" },
       hasOccupation: EXPERIENCE.filter((x) => x.t !== "edu").slice(0, 5).map((x) => ({
         "@type": "Occupation", name: x.role, occupationLocation: { "@type": "City", name: "Peshawar" }, skills: x.tags.join(", "),
       })),
@@ -95,41 +92,19 @@ const jsonLd = {
       url: `${SITE.url}/`,
       name: SITE.name,
       inLanguage: "en",
-      publisher: { "@id": `${SITE.url}/#organization` },
+      publisher: { "@id": personId },
       about: { "@id": personId },
     },
     {
-      // The business: Tatheer's independent web-development & training practice.
-      "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+      "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
-      name: "Tech4Edges® — S. Tatheer Hussain",
-      alternateName: "S. Tatheer Hussain: Software Engineering & Technology Education",
+      name: "Tech4Edges®",
       url: `${SITE.url}/`,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/icon.png`, width: 512, height: 512 },
-      image: [`${SITE.url}/opengraph-image.jpg`, `${SITE.url}${PROFILE.photo}`],
-      description: "Full-stack web development, system design, and technology education led by S. Tatheer Hussain (Founder & CEO of Tech4Edges®, Managing Director of EEST), based in Peshawar, Pakistan and serving clients worldwide.",
+      description: "Software engineering and digital product company founded and led by S. Tatheer Hussain.",
       founder: { "@id": personId },
       employee: { "@id": personId },
       email: PROFILE.email,
-      telephone: PROFILE.phone,
-      priceRange: "$$",
-      currenciesAccepted: "USD, PKR",
-      address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressRegion: "Khyber Pakhtunkhwa", addressCountry: "PK" },
-      geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-      hasMap: `https://www.google.com/maps/search/?api=1&query=${SITE.geo.lat},${SITE.geo.lng}`,
-      areaServed: [{ "@type": "City", name: "Peshawar" }, { "@type": "Country", name: "Pakistan" }, { "@type": "Place", name: "Worldwide (remote)" }],
-      contactPoint: [
-        { "@type": "ContactPoint", contactType: "sales", email: PROFILE.email, telephone: PROFILE.phone, url: `${SITE.url}/contact`, availableLanguage: ["English", "Urdu"], areaServed: "Worldwide" },
-        { "@type": "ContactPoint", contactType: "customer support", email: PROFILE.email, url: `${SITE.url}/contact`, availableLanguage: ["English", "Urdu"] },
-      ],
-      knowsAbout: ["Web development", "Next.js", "Node.js", "Laravel", "System design", "Technology education", "Curriculum design"],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Services",
-        itemListElement: SERVICES.map((sv) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: sv.t, description: sv.d, provider: { "@id": `${SITE.url}/#organization` } } })),
-      },
       sameAs,
-      publishingPrinciples: `${SITE.url}/terms`,
     },
   ],
 };

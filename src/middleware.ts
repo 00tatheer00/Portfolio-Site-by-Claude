@@ -14,7 +14,12 @@ const MD: Record<string, string> = {
 export function middleware(req: NextRequest) {
   const accept = req.headers.get("accept") ?? "";
   const target = MD[req.nextUrl.pathname];
-  if (!target || !/text\/markdown/i.test(accept)) return NextResponse.next();
+  const next = () => {
+    const res = NextResponse.next();
+    res.headers.set("Vary", "Accept");
+    return res;
+  };
+  if (!target || !/text\/markdown/i.test(accept)) return next();
   // Prefer Markdown unless the client ranks HTML strictly higher.
   const q = (type: RegExp) => {
     const part = accept.split(",").find((p) => type.test(p));
@@ -22,8 +27,10 @@ export function middleware(req: NextRequest) {
     const m = /;\s*q=([\d.]+)/.exec(part);
     return m ? parseFloat(m[1]) : 1;
   };
-  if (q(/text\/html/i) > q(/text\/markdown/i)) return NextResponse.next();
-  return NextResponse.rewrite(new URL(target, req.url));
+  if (q(/text\/html/i) > q(/text\/markdown/i)) return next();
+  const res = NextResponse.rewrite(new URL(target, req.url));
+  res.headers.set("Vary", "Accept");
+  return res;
 }
 
 export const config = { matcher: ["/", "/about", "/awards/educationist-of-the-year-2026", "/contact", "/terms", "/privacy"] };
