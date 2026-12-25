@@ -61,7 +61,7 @@ export default function Hero() {
   }, [loaded]);
 
   useGSAP(() => {
-    if (!loaded) return;
+    if (!loaded || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (intro.current) {
       const tl = gsap.timeline();
       tl.to(".hero-name .ch", { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.035 })
@@ -80,15 +80,15 @@ export default function Hero() {
         <div className="hero-top">
           <div>
             <p className="hero-intro hero-up" style={{ margin: 0 }}>
-              <strong>Software engineer &amp; educator</strong> building scalable systems by day and training the next generation of developers by night.
+              <strong>Educationist of the Year 2026</strong> · Software Engineer &amp; Technology Educator building scalable systems and mentoring 2,000+ developers.
             </p>
             <div className="hero-cta hero-up">
               <a className="btn btn-blue" href="#hire" data-magnetic>Hire me <span aria-hidden>→</span></a>
-              <a className="btn btn-line" href={PROFILE.links.whatsapp} target="_blank" rel="noopener" data-magnetic>WhatsApp</a>
+              <a className="btn btn-line" href={PROFILE.links.whatsapp} target="_blank" rel="noopener noreferrer" data-magnetic>WhatsApp</a>
             </div>
           </div>
           <div className="hero-up mono mute" style={{ lineHeight: 1.8 }}>
-            Currently<br /><span style={{ color: "var(--fg)" }}>Senior Developer @ Tech4Edges</span><br /><span style={{ color: "var(--fg)" }}>Lecturer @ University of Peshawar</span>
+            Currently<br /><span style={{ color: "var(--fg)" }}>Founder &amp; CEO @ Tech4Edges®</span><br /><span style={{ color: "var(--fg)" }}>MD @ EEST · Lecturer @ UoP</span>
           </div>
           <div className="hero-meta hero-up mono">
             <span className="mute">Based in</span><span>Peshawar, PK · {time}</span>
@@ -99,21 +99,21 @@ export default function Hero() {
           {Blob3d ? <Blob3d /> : <div className="blob blob-css" aria-hidden><i /></div>}
           <div className="photo" data-cursor="hi!">
             {img ? (
-              <Image src="/tatheer.webp" width={600} height={800} alt="Portrait of S Tatheer Hussain, software engineer and educator" priority fetchPriority="high" sizes="(max-width:900px) 45vw, 280px" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
+              <Image src="/tatheer.webp" width={600} height={800} alt="Portrait of S. Tatheer Hussain, Educationist of the Year 2026, software engineer and technology educator" priority fetchPriority="high" sizes="(max-width:900px) 45vw, 280px" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
             ) : <div className="mono-fallback">ST</div>}
             <span className="photo-tag">👋 That&apos;s me</span>
           </div>
           <div className="hero-chips">
+            <span className="chip-float hero-up"><i style={{ background: "var(--sun)" }} />Educationist of the Year 2026</span>
             <span className="chip-float hero-up"><i style={{ background: "var(--blue)" }} />2,000+ students mentored</span>
-            <span className="chip-float hero-up"><i style={{ background: "var(--sun)" }} />Best Teacher Award 2025</span>
-            <span className="chip-float hero-up"><i style={{ background: "var(--mint)" }} />5+ years shipping</span>
+            <span className="chip-float hero-up"><i style={{ background: "var(--mint)" }} />Founder &amp; CEO · Tech4Edges®</span>
           </div>
         </div>
 
         <div className="hero-namerow">
           <div style={{ overflow: "hidden" }}>
             <h1 className="hero-name">
-              <span className="sr-only">S Tatheer Hussain, Software Engineer and Educator in Peshawar, Pakistan</span>
+              <span className="sr-only">S. Tatheer Hussain — Educationist of the Year 2026, Software Engineer, Technology Educator, Founder and CEO of Tech4Edges</span>
               <span aria-hidden>{[..."TATHEER"].map((c, i) => <span className="ch" key={i}>{c}</span>)}</span>
             </h1>
           </div>
@@ -123,9 +123,9 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-bottom mono hero-up">
-          <span>S Tatheer Hussain ©2026</span>
+          <span>S. Tatheer Hussain ©2026</span>
           <span className="scroll-cue"><i />Scroll to explore</span>
-          <span>Engineer · Educator · Designer</span>
+          <span>Engineer · Educator · Entrepreneur</span>
         </div>
       </div>
     </header>

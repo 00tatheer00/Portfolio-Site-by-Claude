@@ -4,19 +4,20 @@
  *  - The read-only tools exposed via WebMCP (in the browser) and the MCP server (/mcp)
  * Pure TypeScript: no DOM, no Node APIs, so both client and server can import it.
  */
-import { CERTS, EXPERIENCE, PROFILE, RESEARCH, SERVICES, STACK, WINS } from "./data";
+import { CERTS, EXPERIENCE, PRIMARY_AWARD, PROFILE, RESEARCH, SERVICES, STACK, WINS } from "./data";
 import { FAQ, SITE } from "./site";
 
 export const PAGES = {
   home: { path: "/", md: "/index.md", title: SITE.title },
   about: { path: "/about", md: "/about.md", title: `About | ${SITE.name}` },
+  award: { path: "/awards/educationist-of-the-year-2026", md: "/awards/educationist-of-the-year-2026.md", title: `${PRIMARY_AWARD.title} | ${SITE.name}` },
   contact: { path: "/contact", md: "/contact.md", title: `Contact | ${SITE.name}` },
   terms: { path: "/terms", md: "/terms.md", title: `Terms of Use | ${SITE.name}` },
   privacy: { path: "/privacy", md: "/privacy.md", title: `Privacy Policy | ${SITE.name}` },
 } as const;
 export type PageKey = keyof typeof PAGES;
 
-export const LEGAL_UPDATED = "29 November 2026";
+export const LEGAL_UPDATED = "25 December 2026";
 const u = (p: string) => `${SITE.url}${p === "/" ? "" : p}`;
 
 /* ---------------- content blocks ---------------- */
@@ -37,12 +38,13 @@ const contactMd = () =>
     `- Location: ${PROFILE.location} (works remotely worldwide)`,
   ].join("\n");
 const navMd = () =>
-  `[Home](${u("/")}) · [About](${u("/about")}) · [Contact](${u("/contact")}) · [Terms](${u("/terms")}) · [Privacy](${u("/privacy")})`;
+  `[Home](${u("/")}) · [About](${u("/about")}) · [Educationist of the Year 2026](${u("/awards/educationist-of-the-year-2026")}) · [Contact](${u("/contact")}) · [Terms](${u("/terms")}) · [Privacy](${u("/privacy")})`;
 
 export const ABOUT_TEXT = [
-  `${SITE.name} is a software engineer and educator based in Peshawar, Pakistan. He builds scalable web applications and teaches developers how to build them.`,
-  "He is a Senior Software Developer at Tech4Edges, a Visiting Lecturer in Computer Science at the University of Peshawar (Institute of Health Sciences), and a full-stack trainer who has mentored more than 2,000 developers through Saylani Mass IT Training, NAVTTC, EncoderBytes and the Arfa Karim Technology Incubator. He also leads technology at Peaks & Plans Tours and Travels.",
-  "He holds a BS in Computer Science from the University of Peshawar (2020–2024) and received the Best Teacher Appreciation Award from SMIT International in 2025.",
+  `${SITE.name} is Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026), a Software Engineer, and a Technology Educator based in Peshawar, Pakistan.`,
+  "He is Founder & CEO of Tech4Edges®, where he leads software engineering and scalable web product development, and Managing Director of Emerging Edge School of Technology (EEST), focused on practical, industry-aligned software education.",
+  "He also serves as Tech Manager at Peaks & Plans Tours and Travels and Visiting Lecturer in the Department of Computer Science at the University of Peshawar (Institute of Health Sciences), and has mentored more than 2,000 developers through Saylani Mass IT Training, NAVTTC, EncoderBytes, and the Arfa Karim Technology Incubator.",
+  "He holds a BS in Computer Science from the University of Peshawar (2020–2024) and previously received the Best Teacher Appreciation Award from SMIT International in 2025.",
 ];
 
 export const TERMS: { h: string; p: string }[] = [
@@ -81,6 +83,12 @@ export function pageMarkdown(page: PageKey): string {
       ].join("\n\n") + "\n";
     case "about":
       return [head(`About ${SITE.name}`, ABOUT_TEXT[0]), ...ABOUT_TEXT.slice(1), "## Experience\n\n" + experienceMd(), "## Awards\n\n" + awardsMd()].join("\n\n") + "\n";
+    case "award":
+      return [
+        head(`${PRIMARY_AWARD.title} — ${PRIMARY_AWARD.event}`, PRIMARY_AWARD.summary),
+        `- **Award Title:** ${PRIMARY_AWARD.title}\n- **Awarding Organization:** ${PRIMARY_AWARD.event} (${PRIMARY_AWARD.organization})\n- **Year:** ${PRIMARY_AWARD.year}\n- **Recipient:** ${PRIMARY_AWARD.recipient}${PRIMARY_AWARD.verificationUrl ? `\n- **Verification:** ${PRIMARY_AWARD.verificationUrl}` : ""}`,
+        "## About the Recipient\n\n" + ABOUT_TEXT.join("\n\n"),
+      ].join("\n\n") + "\n";
     case "contact":
       return [
         head(`Contact ${SITE.name}`, "Hire Tatheer for web development, technical training or a talk. Replies usually within 24 hours."),

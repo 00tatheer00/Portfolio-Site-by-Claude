@@ -1,34 +1,38 @@
-"use client";
-import Providers from "@/components/Providers";
-import Loader from "@/components/Loader";
-import Cursor from "@/components/Cursor";
-import Hero from "@/components/Hero";
-import WebMCP from "@/components/WebMCP";
-import { Trusted, Faq, ContactForm, FloatWhatsApp } from "@/components/Conversion";
-import { Credentials, Experience, Footer, Impact, Nav, Research, Services, Stack, Statement } from "@/components/Sections";
+import HomeClient from "@/components/HomeClient";
+import { PROFILE } from "@/lib/data";
+import { FAQ, SITE } from "@/lib/site";
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE.url}/#profile`,
+      url: `${SITE.url}/`,
+      name: SITE.title,
+      description: SITE.description,
+      inLanguage: "en",
+      dateModified: "2026-12-25",
+      mainEntity: { "@id": `${SITE.url}/#person` },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE.url}${PROFILE.photo}` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/#faq`,
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` }],
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <Providers>
-      <Loader />
-      <Cursor />
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Trusted />
-        <Statement />
-        <Services />
-        <Experience />
-        <Impact />
-        <Stack />
-        <Credentials />
-        <Research />
-        <Faq />
-        <ContactForm />
-      </main>
-      <FloatWhatsApp />
-      <WebMCP />
-      <Footer />
-    </Providers>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
+      <HomeClient />
+    </>
   );
 }

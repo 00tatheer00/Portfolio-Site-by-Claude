@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const MD: Record<string, string> = {
   "/": "/index.md",
   "/about": "/about.md",
+  "/awards/educationist-of-the-year-2026": "/awards/educationist-of-the-year-2026.md",
   "/contact": "/contact.md",
   "/terms": "/terms.md",
   "/privacy": "/privacy.md",
@@ -25,4 +26,4 @@ export function middleware(req: NextRequest) {
   return NextResponse.rewrite(new URL(target, req.url));
 }
 
-export const config = { matcher: ["/", "/about", "/contact", "/terms", "/privacy"] };
+export const config = { matcher: ["/", "/about", "/awards/educationist-of-the-year-2026", "/contact", "/terms", "/privacy"] };

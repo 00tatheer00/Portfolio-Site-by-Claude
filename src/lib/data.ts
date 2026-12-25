@@ -1,20 +1,42 @@
 export type Mode = "build" | "teach";
 
 export const PROFILE = {
-  name: "S Tatheer Hussain",
+  name: "S. Tatheer Hussain",
   first: "Tatheer",
   last: "Hussain",
-  title: "Software Engineer · Educator · System Designer",
+  title: "Educationist of the Year 2026 · Software Engineer · Technology Educator",
+  roleLine: "Founder & CEO – Tech4Edges® · Managing Director – Emerging Edge School of Technology (EEST)",
   location: "Peshawar, Pakistan",
   email: "tatheerabidi00@gmail.com",
   phone: "+923275792600",
-  photo: "/tatheer.jpg",
+  photo: "/tatheer.webp",
+  photoSchema: "/tatheer.jpg",
   links: {
     linkedin: "https://www.linkedin.com/in/tatheer-hussain",
     github: "https://github.com/00tatheer00",
     projects: "https://tatheer-projects.vercel.app/",
     whatsapp: "https://wa.me/923275792600",
+    // Add verified URLs when available:
+    // facebook: "",
+    // instagram: "",
+    // youtube: "",
   },
+};
+
+export const PRIMARY_AWARD = {
+  title: "Educationist of the Year 2026",
+  event: "Connected Pakistan Awards – CPCX 2026",
+  organization: "Connected Pakistan",
+  year: "2026",
+  recipient: "S. Tatheer Hussain",
+  slug: "/awards/educationist-of-the-year-2026",
+  /** Real award photograph placed in /public/awards/. */
+  image: "/awards/educationist-of-the-year-2026.jpg",
+  imageAlt: "S. Tatheer Hussain receiving the Educationist of the Year 2026 award at Connected Pakistan Awards (CPCX 2026)",
+  /** Set to the official Connected Pakistan / CPCX 2026 verification URL once confirmed. */
+  verificationUrl: "",
+  summary:
+    "Recognised as Educationist of the Year 2026 at the Connected Pakistan Awards (CPCX 2026) for his impact in software engineering education, technical curriculum design, and mentoring 2,000+ developers across Pakistan.",
 };
 
 export const ROTATE: Record<Mode, string[]> = {
@@ -33,9 +55,12 @@ export type XP = {
 };
 
 export const EXPERIENCE: XP[] = [
-  { t: "build", role: "Senior Software Developer", org: "Tech4Edges", when: "Jun 2025 — Present", live: true,
-    d: "Architecting and developing scalable web applications with modern engineering practice. Shipping secure, high-performance products with cross-functional teams.",
-    tags: ["System Design", "Next.js", "Node.js", "Scalability"] },
+  { t: "build", role: "Founder & CEO", org: "Tech4Edges®", when: "Jun 2025 — Present", live: true,
+    d: "Leading Tech4Edges® as Founder & CEO and Senior Software Developer, architecting scalable web applications, system designs, and digital products with modern engineering practice.",
+    tags: ["Leadership", "System Design", "Next.js", "Node.js"] },
+  { t: "teach", role: "Managing Director", org: "Emerging Edge School of Technology (EEST)", when: "Present", live: true,
+    d: "Directing Emerging Edge School of Technology (EEST) to deliver practical, industry-aligned software engineering and technology education.",
+    tags: ["EdTech", "Curriculum", "Leadership", "Mentorship"] },
   { t: "teach", role: "Visiting Lecturer, Dept. of CS", org: "University of Peshawar · IHS", when: "Sep 2025 — Present", live: true,
     d: "Teaching undergraduate OOP, Software Engineering and Programming Fundamentals to CS, AI and medical students, with hands-on work that builds real problem-solving skill.",
     tags: ["OOP", "Software Engineering", "Curriculum"] },
@@ -71,6 +96,7 @@ export const STACK: [string, string, string[]][] = [
 ];
 
 export const WINS = [
+  { k: "Connected Pakistan Awards · CPCX 2026", h: "Educationist of the Year 2026", s: "National recognition at Connected Pakistan Awards (CPCX 2026) for technology education and developer mentorship." },
   { k: "SMIT International · 2025", h: "Best Teacher Appreciation Award", s: "Recognised for teaching excellence across the Saylani network." },
   { k: "Impact", h: "2,000+ Developers Mentored", s: "Full-stack web development, from zero to employable." },
   { k: "Speaker", h: "Conferences, Seminars & Workshops", s: "University of Peshawar · Islamia College · UET · Agriculture University Peshawar" },

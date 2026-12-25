@@ -15,7 +15,7 @@ export default function Loader() {
     if (pct && !("registerProperty" in CSS)) {
       pct.classList.add("js");
       const tick = () => {
-        const t = Math.min(1, Math.max(0, (performance.now() - 100) / 2900));
+        const t = Math.min(1, Math.max(0, (performance.now() - 80) / 1000));
         pct.textContent = Math.round((1 - Math.pow(1 - t, 2)) * 100) + "%";
         if (t < 1) raf = requestAnimationFrame(tick);
       };

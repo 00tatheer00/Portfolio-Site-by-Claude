@@ -9,7 +9,7 @@ export default function Cursor() {
   const label = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (matchMedia("(hover: none)").matches) return;
+    if (matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
     const xTo = gsap.quickTo(el.current, "x", { duration: 0.45, ease: "power3" });
     const yTo = gsap.quickTo(el.current, "y", { duration: 0.45, ease: "power3" });
     let state = "";

@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
                 { key: "Vary", value: "Accept" },
               ],
             },
-            ...["about", "contact", "terms", "privacy"].map((p) => ({
+            ...["about", "awards/educationist-of-the-year-2026", "contact", "terms", "privacy"].map((p) => ({
               source: `/${p}`,
               headers: [{ key: "Link", value: `</${p}.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"` }, { key: "Vary", value: "Accept" }],
             })),

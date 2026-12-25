@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,12 +8,14 @@ import { useGSAP } from "@gsap/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "./Providers";
 import { useClock } from "./Hero";
-import { CERTS, EXPERIENCE, PROFILE, RESEARCH, SERVICES, STACK } from "@/lib/data";
+import { CERTS, EXPERIENCE, PRIMARY_AWARD, PROFILE, RESEARCH, SERVICES, STACK } from "@/lib/data";
+import { SITE } from "@/lib/site";
 
 /* ---------- helpers ---------- */
 export function Reveal({ lines, className = "h2" }: { lines: React.ReactNode[]; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useGSAP(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.from(ref.current!.querySelectorAll(".split-line > span"), {
       yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.09,
       scrollTrigger: { trigger: ref.current, start: "top 88%" },
@@ -21,6 +24,55 @@ export function Reveal({ lines, className = "h2" }: { lines: React.ReactNode[]; 
   return <h2 className={className} ref={ref}>{lines.map((l, i) => <span className="split-line" key={i}><span>{l}</span></span>)}</h2>;
 }
 const Label = ({ children }: { children: React.ReactNode }) => <span className="label"><i />{children}</span>;
+
+/* ---------- Award Spotlight (immediately after Hero) ---------- */
+export function AwardSpotlight() {
+  return (
+    <section className="sec award-sec" id="award-2026" data-theme-section="light" aria-labelledby="award-2026-h">
+      <div className="wrap">
+        <div className="award-card">
+          <div className="award-copy">
+            <Label>{PRIMARY_AWARD.event}</Label>
+            <h2 className="h2 award-h" id="award-2026-h">
+              {PRIMARY_AWARD.title.split(" 2026")[0]} <span className="blue">2026.</span>
+            </h2>
+            <p className="award-lead">{PRIMARY_AWARD.summary}</p>
+            <div className="award-meta mono mute">
+              <span>Recipient: {PRIMARY_AWARD.recipient}</span>
+              <span>Organization: {PRIMARY_AWARD.organization}</span>
+            </div>
+            <div className="award-actions">
+              <Link href={PRIMARY_AWARD.slug} className="btn btn-blue">Read award details <span aria-hidden>→</span></Link>
+              {PRIMARY_AWARD.verificationUrl && (
+                <a href={PRIMARY_AWARD.verificationUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                  Official verification ↗
+                </a>
+              )}
+            </div>
+          </div>
+          <div className="award-media">
+            {PRIMARY_AWARD.image ? (
+              <Image
+                src={PRIMARY_AWARD.image}
+                alt={PRIMARY_AWARD.imageAlt}
+                width={1536}
+                height={1024}
+                sizes="(max-width: 900px) 100vw, 480px"
+                className="award-img"
+              />
+            ) : (
+              <div className="award-plaque" role="img" aria-label={`${PRIMARY_AWARD.title} — ${PRIMARY_AWARD.event}`}>
+                <span className="mono">{PRIMARY_AWARD.event}</span>
+                <strong>{PRIMARY_AWARD.title}</strong>
+                <span>{PRIMARY_AWARD.recipient} · {PRIMARY_AWARD.year}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /* ---------- Nav ---------- */
 export function Nav() {
@@ -49,6 +101,7 @@ export function Nav() {
 export function Statement() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.from(".statement .w", {
       yPercent: 60, opacity: 0, rotate: 4, duration: 1, ease: "expo.out", stagger: 0.025,
       scrollTrigger: { trigger: ".statement", start: "top 80%" },
@@ -61,12 +114,12 @@ export function Statement() {
       <div className="wrap">
         <Label>About</Label>
         <p className="statement">
-          {W("I'm Tatheer, a")} <span className="pill b">⌘ engineer</span> {W("who builds scalable web systems and an")} <span className="pill l">✦ educator</span>{" "}
-          {W("who has helped")} <span className="pill s">2,000+</span> {W("people write their first real software. I believe the best engineers teach, and the best teachers")} <span className="pill k">still ship.</span>
+          {W("I'm S. Tatheer Hussain, a")} <span className="pill b">⌘ engineer</span> {W("leading Tech4Edges® and an")} <span className="pill l">✦ educator</span>{" "}
+          {W("at EEST who has mentored")} <span className="pill s">2,000+</span> {W("developers. I believe the best engineers teach, and the best teachers")} <span className="pill k">still ship.</span>
         </p>
         <div className="statement-foot">
-          <span className="mono mute">(Since 2020)</span>
-          <p className="mute">Five years across startups, travel-tech, government programmes and university lecture halls. I design the system, write the code, then turn what I learned into a curriculum someone else can use.</p>
+          <span className="mono mute">(Since 2020) · <Link href="/about" className="blue" style={{ textDecoration: "underline" }}>Full biography →</Link></span>
+          <p className="mute">Founder &amp; CEO of Tech4Edges®, Managing Director of Emerging Edge School of Technology (EEST), Tech Manager at Peaks &amp; Plans, and Visiting Lecturer at the University of Peshawar. Named Educationist of the Year 2026 at Connected Pakistan Awards (CPCX 2026).</p>
         </div>
       </div>
     </section>
@@ -83,13 +136,13 @@ export function Services() {
         <Reveal lines={[<>Four things,</>, <span className="soft" key="s">done properly.</span>]} />
         <div className="svc-list">
           {SERVICES.map((s, i) => (
-            <div className="svc" key={s.n} onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)} onClick={() => setOpen(open === i ? null : i)} data-cursor="explore">
+            <div className="svc" key={s.n} onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)} data-cursor="explore">
               <div className="svc-fill" />
-              <div className="svc-row">
+              <button type="button" className="svc-row" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
                 <span className="svc-n">({s.n})</span>
                 <h3 className="svc-t">{s.t}</h3>
-                <span className="svc-arrow">→</span>
-              </div>
+                <span className="svc-arrow" aria-hidden>→</span>
+              </button>
               <div className={`collapse ${open === i ? "on" : ""}`}>
                 <div className="svc-body" style={{ paddingLeft: 24, paddingRight: 24 }}>
                   <span />
@@ -114,6 +167,7 @@ export function Experience() {
   const list = EXPERIENCE.filter((x) => filter === "all" || x.t === filter || (filter === "teach" && x.t === "edu"));
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.from(".xp", { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".xp-list", start: "top 85%" } });
   }, { scope: ref });
   const dot = (t: string) => (t === "build" ? "var(--blue)" : t === "teach" ? "var(--sun)" : "var(--lilac)");
@@ -127,7 +181,7 @@ export function Experience() {
           </div>
           <div className="xp-filter">
             {(["all", "build", "teach"] as const).map((f) => (
-              <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)} style={{ position: "relative", zIndex: 1 }}>
+              <button key={f} type="button" className={filter === f ? "on" : ""} onClick={() => setFilter(f)} style={{ position: "relative", zIndex: 1 }}>
                 {filter === f && <motion.span layoutId="xpf" className="pill-bg" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                 {f === "all" ? "Everything" : f === "build" ? "Engineering" : "Teaching"}
               </button>
@@ -138,13 +192,13 @@ export function Experience() {
           <AnimatePresence initial={false} mode="popLayout">
             {list.map((x) => (
               <motion.div layout="position" key={x.role} className="xp" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
-                onClick={() => setOpen(open === x.role ? null : x.role)} data-cursor={open === x.role ? "close" : "open"}>
-                <div className="xp-row">
+                data-cursor={open === x.role ? "close" : "open"}>
+                <button type="button" className="xp-row" aria-expanded={open === x.role} onClick={() => setOpen(open === x.role ? null : x.role)}>
                   <span className="xp-when">{x.when}</span>
                   <h3 className="xp-role">{x.role}</h3>
                   <span className="xp-org">{x.org}</span>
                   <span className={`xp-type ${x.live ? "live" : ""}`}><i style={{ background: x.live ? "#fff" : dot(x.t) }} />{x.live ? "Now" : x.t === "edu" ? "Degree" : x.t === "build" ? "Build" : "Teach"}</span>
-                </div>
+                </button>
                 <div className={`collapse ${open === x.role ? "on" : ""}`}>
                   <div className="xp-body"><span /><div><p>{x.d}</p><div className="tags">{x.tags.map((t) => <span key={t}>{t}</span>)}</div></div></div>
                 </div>
@@ -161,6 +215,11 @@ export function Experience() {
 export function Impact() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => { el.textContent = (+el.dataset.count!).toLocaleString(); });
+      return;
+    }
     gsap.from(".bx", { y: 80, opacity: 0, scale: 0.94, duration: 1.2, ease: "expo.out", stagger: 0.07, scrollTrigger: { trigger: ".bento", start: "top 82%" } });
     gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
       const o = { v: 0 };
@@ -175,16 +234,16 @@ export function Impact() {
         <div className="bento">
           <div className="bx blue c7 r2" data-cursor="wow">
             <span className="mono">Students mentored</span>
-            <div><div className="big"><span data-count="2000">0</span>+</div><p style={{ fontSize: 18, maxWidth: 460 }}>Full-stack developers trained at Saylani, NAVTTC, EncoderBytes and Arfa Karim Technology Incubator, plus undergraduates at the University of Peshawar.</p></div>
+            <div><div className="big"><span data-count="2000">0</span>+</div><p style={{ fontSize: 18, maxWidth: 460 }}>Full-stack developers trained at EEST, Saylani, NAVTTC, EncoderBytes and Arfa Karim Technology Incubator, plus undergraduates at the University of Peshawar.</p></div>
             <span className="deco" />
           </div>
-          <div className="bx lilac c5">
-            <div style={{ display: "flex", justifyContent: "space-between" }}><span className="mono">SMIT International · 2025</span><span className="trophy">🏆</span></div>
-            <h3>Best Teacher Appreciation Award</h3>
-          </div>
+          <Link href={PRIMARY_AWARD.slug} className="bx lilac c5">
+            <div style={{ display: "flex", justifyContent: "space-between" }}><span className="mono">CPCX · 2026</span><span className="trophy" aria-hidden>🏆</span></div>
+            <div><h3>{PRIMARY_AWARD.title}</h3><p>Connected Pakistan Awards →</p></div>
+          </Link>
           <div className="bx c5 half" style={{ minHeight: 220 }}>
-            <span className="mono">Experience</span>
-            <div className="big" style={{ fontSize: "clamp(64px,7vw,120px)" }}><span data-count="5">0</span>+ yrs</div>
+            <span className="mono">SMIT International · 2025</span>
+            <h3>Best Teacher Appreciation Award</h3>
           </div>
           <div className="bx bone c4 half">
             <span className="mono">Speaker</span>
@@ -266,6 +325,7 @@ export function Stack() {
 export function Credentials() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.from(".cert", { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".cert-list", start: "top 85%" } });
   }, { scope: ref });
   return (
@@ -343,12 +403,12 @@ export function Footer() {
         </div>
         <div className="wrap">
           <nav className="foot-site mono" aria-label="Site">
-            <Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><a href="/llms.txt">llms.txt</a>
+            <Link href="/about">About</Link><Link href={PRIMARY_AWARD.slug}>Award 2026</Link><Link href="/contact">Contact</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><a href="/llms.txt">llms.txt</a>
           </nav>
           <div className="foot-meta mono">
-            <span>© 2026 S Tatheer Hussain</span>
+            <span>© 2026 {SITE.name}</span>
             <span>Peshawar · {time} PKT</span>
-            <button className="mono" onClick={() => lenis.current?.scrollTo(0, { duration: 2.2 })}>Back to top ↑</button>
+            <button type="button" className="mono" onClick={() => lenis.current?.scrollTo(0, { duration: 2.2 })}>Back to top ↑</button>
           </div>
         </div>
       </footer>

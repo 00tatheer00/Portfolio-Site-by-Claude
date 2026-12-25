@@ -13,6 +13,7 @@ export default function InfoPage({ page, label, title, intro, children }: {
           <Link href="/" className="brand"><i aria-hidden>ST</i><span>Tatheer</span></Link>
           <nav aria-label="Site">
             <Link href="/about" aria-current={page === "about" ? "page" : undefined}>About</Link>
+            <Link href="/awards/educationist-of-the-year-2026" aria-current={page === "award" ? "page" : undefined}>Award 2026</Link>
             <Link href="/contact" aria-current={page === "contact" ? "page" : undefined}>Contact</Link>
             <Link href="/#hire" className="btn btn-blue">Hire me</Link>
           </nav>
@@ -30,7 +31,7 @@ export default function InfoPage({ page, label, title, intro, children }: {
         <div className="wrap">
           <span>© 2026 {SITE.name}</span>
           <nav aria-label="Legal and info">
-            <Link href="/">Home</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link>
+            <Link href="/">Home</Link><Link href="/about">About</Link><Link href="/awards/educationist-of-the-year-2026">Award 2026</Link><Link href="/contact">Contact</Link>
             <Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link>
             <a href={PAGES[page].md} type="text/markdown">Markdown</a>
           </nav>
