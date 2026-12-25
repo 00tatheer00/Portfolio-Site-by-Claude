@@ -182,7 +182,7 @@ export const TOOLS: AgentTool[] = [
     },
     run: (a) => {
       const need = NEEDS.includes(String(a.need)) ? String(a.need) : NEEDS[3];
-      const text = `Hi Tatheer! I'm ${String(a.name).trim()}.\nI'm interested in: ${need}\nBudget: ${String(a.budget || "Not sure")}\n\n${String(a.message).trim()}\n\n(sent via an AI assistant from tatheerii.com)`;
+      const text = `Hi Tatheer! I'm ${String(a.name).trim()}.\nI'm interested in: ${need}\nBudget: ${String(a.budget || "Not sure")}\n\n${String(a.message).trim()}\n\n(sent via an AI assistant from tatheeri.com)`;
       const wa = `${PROFILE.links.whatsapp}?text=${encodeURIComponent(text)}`;
       const mail = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`${need}: ${String(a.name).trim()}`)}&body=${encodeURIComponent(text)}`;
       return `Message prepared (not sent). Ask the user to open one of these and press send:\n\n- WhatsApp: ${wa}\n- Email: ${mail}`;

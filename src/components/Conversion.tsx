@@ -57,7 +57,7 @@ export function ContactForm() {
   const [err, setErr] = useState("");
 
   const text = () =>
-    `Hi Tatheer! I'm ${name.trim()}.\nI'm interested in: ${need}\nBudget: ${budget}\n\n${msg.trim()}\n\n(sent from tatheerii.com)`;
+    `Hi Tatheer! I'm ${name.trim()}.\nI'm interested in: ${need}\nBudget: ${budget}\n\n${msg.trim()}\n\n(sent from tatheeri.com)`;
   const valid = () => {
     if (name.trim().length < 2) return setErr("Please add your name."), false;
     if (msg.trim().length < 10) return setErr("Tell me a little about it (10+ characters)."), false;
@@ -120,7 +120,7 @@ export function FloatWhatsApp() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.a className="wa-float" href={`${PROFILE.links.whatsapp}?text=${encodeURIComponent("Hi Tatheer! I found you on tatheerii.com")}`} target="_blank" rel="noopener"
+        <motion.a className="wa-float" href={`${PROFILE.links.whatsapp}?text=${encodeURIComponent("Hi Tatheer! I found you on tatheeri.com")}`} target="_blank" rel="noopener"
           aria-label="Chat with Tatheer on WhatsApp" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }}>
           <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1Zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
           <span>Chat now</span>

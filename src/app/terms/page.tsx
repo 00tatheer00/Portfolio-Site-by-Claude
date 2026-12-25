@@ -4,7 +4,7 @@ import { TERMS, LEGAL_UPDATED } from "@/lib/agent";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Terms of use for tatheerii.com, the website of S. Tatheer Hussain.",
+  description: "Terms of use for tatheeri.com, the website of S. Tatheer Hussain.",
   alternates: { canonical: "/terms", types: { "text/markdown": "/terms.md" } },
 };
 

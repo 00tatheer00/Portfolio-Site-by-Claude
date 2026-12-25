@@ -1,5 +1,5 @@
 export const SITE = {
-  url: "https://tatheerii.com",
+  url: "https://tatheeri.com",
   name: "S. Tatheer Hussain",
   shortName: "Tatheer",
   title: "S. Tatheer Hussain | Educationist of the Year 2026 | Software Engineer & Educator",

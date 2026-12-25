@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
           ];
         },
         async redirects() {
-          return [{ source: "/:path*", has: [{ type: "host", value: "www.tatheerii.com" }], destination: "https://tatheerii.com/:path*", permanent: true }];
+          return [{ source: "/:path*", has: [{ type: "host", value: "www.tatheeri.com" }], destination: "https://tatheeri.com/:path*", permanent: true }];
         },
       }),
 };

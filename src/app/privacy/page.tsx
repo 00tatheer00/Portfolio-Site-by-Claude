@@ -4,7 +4,7 @@ import { PRIVACY, LEGAL_UPDATED } from "@/lib/agent";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How tatheerii.com handles your information: no cookies, no tracking, contact messages go straight to WhatsApp or email.",
+  description: "How tatheeri.com handles your information: no cookies, no tracking, contact messages go straight to WhatsApp or email.",
   alternates: { canonical: "/privacy", types: { "text/markdown": "/privacy.md" } },
 };
 

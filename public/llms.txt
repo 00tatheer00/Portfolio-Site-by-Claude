@@ -2,22 +2,22 @@
 
 > Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026), Software Engineer, and Technology Educator based in Peshawar, Pakistan. Founder & CEO of Tech4Edges®, Managing Director of Emerging Edge School of Technology (EEST), Tech Manager at Peaks & Plans, and Visiting Lecturer in Computer Science at the University of Peshawar. Has mentored 2,000+ developers. Available for web development projects, technical training, and talks, on-site in Peshawar or remote worldwide.
 
-Every page below is also available as Markdown: request it with `Accept: text/markdown`, or use the `.md` links. Content use is governed by the Content-Signal in [robots.txt](https://tatheerii.com/robots.txt): search=yes, ai-input=yes, ai-train=no.
+Every page below is also available as Markdown: request it with `Accept: text/markdown`, or use the `.md` links. Content use is governed by the Content-Signal in [robots.txt](https://tatheeri.com/robots.txt): search=yes, ai-input=yes, ai-train=no.
 
 ## Pages
 
-- [Home](https://tatheerii.com/index.md): Full profile in one page: award recognition, services, experience, skills, awards, certifications, research interests, FAQ and contact
-- [About](https://tatheerii.com/about.md): Biography, roles, organizations, education and recognition
-- [Educationist of the Year 2026](https://tatheerii.com/awards/educationist-of-the-year-2026.md): Official award recognition details for Connected Pakistan Awards (CPCX 2026)
-- [Contact](https://tatheerii.com/contact.md): WhatsApp, email, LinkedIn and GitHub; what to ask for
-- [Terms of Use](https://tatheerii.com/terms.md): Rules for using the site and its content
-- [Privacy Policy](https://tatheerii.com/privacy.md): No cookies or tracking; how contact messages are handled
+- [Home](https://tatheeri.com/index.md): Full profile in one page: award recognition, services, experience, skills, awards, certifications, research interests, FAQ and contact
+- [About](https://tatheeri.com/about.md): Biography, roles, organizations, education and recognition
+- [Educationist of the Year 2026](https://tatheeri.com/awards/educationist-of-the-year-2026.md): Official award recognition details for Connected Pakistan Awards (CPCX 2026)
+- [Contact](https://tatheeri.com/contact.md): WhatsApp, email, LinkedIn and GitHub; what to ask for
+- [Terms of Use](https://tatheeri.com/terms.md): Rules for using the site and its content
+- [Privacy Policy](https://tatheeri.com/privacy.md): No cookies or tracking; how contact messages are handled
 
 ## Agent access
 
-- [MCP Server Card](https://tatheerii.com/.well-known/mcp/server-card.json): Describes the read-only MCP server at https://tatheerii.com/mcp (Streamable HTTP, no auth)
-- [MCP endpoint](https://tatheerii.com/mcp): Tools: get_profile, list_services, list_experience, get_skills, search_faq, contact_tatheer (prepares a message, never sends it)
-- [Sitemap](https://tatheerii.com/sitemap.xml): All public URLs
+- [MCP Server Card](https://tatheeri.com/.well-known/mcp/server-card.json): Describes the read-only MCP server at https://tatheeri.com/mcp (Streamable HTTP, no auth)
+- [MCP endpoint](https://tatheeri.com/mcp): Tools: get_profile, list_services, list_experience, get_skills, search_faq, contact_tatheer (prepares a message, never sends it)
+- [Sitemap](https://tatheeri.com/sitemap.xml): All public URLs
 
 ## Profiles
 
@@ -27,4 +27,4 @@ Every page below is also available as Markdown: request it with `Accept: text/ma
 
 ## Optional
 
-- [Key facts](https://tatheerii.com/about.md): Award: Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026). Current roles: Founder & CEO, Tech4Edges® (since Jun 2025); Managing Director, Emerging Edge School of Technology (EEST); Visiting Lecturer, University of Peshawar IHS (since Sep 2025); Tech Manager, Peaks & Plans Tours and Travels (since May 2025); Full Stack Trainer at Saylani Mass IT Training (since Jan 2024) and Arfa Karim Technology Incubator (since Jul 2025). BS Computer Science, University of Peshawar (2020–2024). Best Teacher Appreciation Award, SMIT International (2025).
+- [Key facts](https://tatheeri.com/about.md): Award: Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026). Current roles: Founder & CEO, Tech4Edges® (since Jun 2025); Managing Director, Emerging Edge School of Technology (EEST); Visiting Lecturer, University of Peshawar IHS (since Sep 2025); Tech Manager, Peaks & Plans Tours and Travels (since May 2025); Full Stack Trainer at Saylani Mass IT Training (since Jan 2024) and Arfa Karim Technology Incubator (since Jul 2025). BS Computer Science, University of Peshawar (2020–2024). Best Teacher Appreciation Award, SMIT International (2025).

@@ -1,7 +1,7 @@
 /**
  * Minimal, stateless MCP server (Streamable HTTP transport, JSON responses).
  * Read-only tools from src/lib/agent.ts; no auth, no side effects.
- * Endpoint: POST https://tatheerii.com/mcp  (JSON-RPC 2.0)
+ * Endpoint: POST https://tatheeri.com/mcp  (JSON-RPC 2.0)
  */
 import { TOOLS, findTool } from "@/lib/agent";
 import { SITE } from "@/lib/site";
