@@ -35,43 +35,117 @@ const aboutJsonLd = {
   ],
 };
 
+const ORGS = [
+  { role: "Founder & CEO", org: "Tech4Edges®", desc: "Software engineering and digital product company building scalable web applications and systems." },
+  { role: "Managing Director", org: "Emerging Edge School of Technology (EEST)", desc: "Technology education institute focused on practical software development and career-ready training." },
+  { role: "Visiting Lecturer, Dept. of CS", org: "University of Peshawar · IHS", desc: "Teaching undergraduate OOP, Software Engineering, and Programming Fundamentals." },
+  { role: "Tech Manager", org: "Peaks & Plans Tours and Travels", desc: "Directing technology operations, web platforms, and digital transformation." },
+];
+
 export default function About() {
   return (
-    <InfoPage page="about" label="About" title={<>About <span className="blue">S. Tatheer Hussain.</span></>} intro={<p>{ABOUT_TEXT[0]}</p>}>
+    <InfoPage
+      page="about"
+      label="Biography & Authority"
+      title={<>About <span className="blue">S. Tatheer Hussain.</span></>}
+      intro={<p>{ABOUT_TEXT[0]}</p>}
+      aside={
+        <div className="info-stat-pill">
+          <span className="mono mute">Key Recognition</span>
+          <strong>{PRIMARY_AWARD.title}</strong>
+          <span className="mono mute">{PRIMARY_AWARD.event}</span>
+        </div>
+      }
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
 
-      <h2>Who is S. Tatheer Hussain?</h2>
-      {ABOUT_TEXT.slice(1).map((p) => <p key={p}>{p}</p>)}
+      <section className="info-sec info-split">
+        <div className="info-panel">
+          <span className="mono mute">Profile</span>
+          <h2>Who is S. Tatheer Hussain?</h2>
+          {ABOUT_TEXT.slice(1).map((p) => <p key={p}>{p}</p>)}
+        </div>
+        <div className="info-panel info-panel-blue">
+          <span className="mono" style={{ opacity: 0.85 }}>{PRIMARY_AWARD.event}</span>
+          <h2>{PRIMARY_AWARD.title}</h2>
+          <p>{PRIMARY_AWARD.summary}</p>
+          <p style={{ marginTop: 24 }}>
+            <Link href={PRIMARY_AWARD.slug} className="btn" style={{ background: "#fff", color: "var(--blue)" }}>
+              View award &amp; photos →
+            </Link>
+          </p>
+        </div>
+      </section>
 
-      <h2>Major Recognition: {PRIMARY_AWARD.title}</h2>
-      <p>
-        {PRIMARY_AWARD.summary}{" "}
-        <Link href={PRIMARY_AWARD.slug} className="blue" style={{ textDecoration: "underline" }}>
-          Read the full award recognition details →
-        </Link>
-      </p>
+      <section className="info-sec">
+        <span className="mono mute">Leadership &amp; Affiliations</span>
+        <h2 className="info-h2">Organizations</h2>
+        <div className="info-grid-4">
+          {ORGS.map((o) => (
+            <div className="info-card" key={o.org}>
+              <span className="mono blue">{o.role}</span>
+              <h3>{o.org}</h3>
+              <p>{o.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <h2>Organizations &amp; Leadership</h2>
-      <ul>
-        <li><strong>Tech4Edges® (Founder &amp; CEO):</strong> Software engineering and digital product company building scalable web applications and systems.</li>
-        <li><strong>Emerging Edge School of Technology (EEST) (Managing Director):</strong> Technology education institute focused on practical software engineering and career-ready training.</li>
-        <li><strong>University of Peshawar · IHS (Visiting Lecturer):</strong> Teaching undergraduate OOP, Software Engineering, and Programming Fundamentals.</li>
-        <li><strong>Peaks &amp; Plans Tours and Travels (Tech Manager):</strong> Directing technology operations, web platforms, and digital transformation.</li>
-      </ul>
+      <section className="info-sec info-split">
+        <div className="info-panel">
+          <span className="mono mute">Timeline</span>
+          <h2>Career &amp; Teaching Experience</h2>
+          <ul className="info-list">
+            {EXPERIENCE.map((x) => (
+              <li key={x.role}>
+                <strong>{x.role}</strong> — {x.org} <span className="mono mute">({x.when})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="info-panel">
+          <span className="mono mute">Recognition</span>
+          <h2>Awards &amp; Achievements</h2>
+          <ul className="info-list">
+            {WINS.map((w) => (
+              <li key={w.h}>
+                <strong>{w.h}</strong> <span className="mono mute">({w.k})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <h2>Career &amp; Teaching Experience</h2>
-      <ul>{EXPERIENCE.map((x) => <li key={x.role}><strong>{x.role}</strong>, {x.org} <span className="mute">({x.when})</span></li>)}</ul>
+      <section className="info-sec">
+        <span className="mono mute">Technical Expertise</span>
+        <h2 className="info-h2">Technologies &amp; Stack</h2>
+        <div className="info-grid-5">
+          {STACK.map(([code, layer, items]) => (
+            <div className="info-card" key={layer}>
+              <span className="mono mute">{code}</span>
+              <h3>{layer}</h3>
+              <p>{items.join(", ")}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <h2>Technologies &amp; Engineering Stack</h2>
-      <ul>{STACK.map(([, layer, items]) => <li key={layer}><strong>{layer}:</strong> {items.join(", ")}</li>)}</ul>
-
-      <h2>Awards &amp; Recognition</h2>
-      <ul>{WINS.map((w) => <li key={w.h}><strong>{w.h}</strong> <span className="mute">({w.k})</span></li>)}</ul>
-
-      <h2>Services &amp; Collaborations</h2>
-      <ul>{SERVICES.map((s) => <li key={s.t}><strong>{s.t}:</strong> {s.d}</li>)}</ul>
-
-      <p><Link href="/contact" className="btn btn-blue">Work with {SITE.shortName} →</Link></p>
+      <section className="info-sec">
+        <span className="mono mute">Collaborations</span>
+        <h2 className="info-h2">Services</h2>
+        <div className="info-grid-4">
+          {SERVICES.map((s) => (
+            <div className="info-card" key={s.n}>
+              <span className="mono mute">({s.n})</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ marginTop: 32 }}>
+          <Link href="/contact" className="btn btn-blue">Work with {SITE.shortName} →</Link>
+        </p>
+      </section>
     </InfoPage>
   );
 }

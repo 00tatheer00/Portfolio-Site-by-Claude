@@ -30,9 +30,11 @@ export const PRIMARY_AWARD = {
   year: "2026",
   recipient: "S. Tatheer Hussain",
   slug: "/awards/educationist-of-the-year-2026",
-  /** Real award photograph placed in /public/awards/. */
+  /** Real award photographs placed in /public/awards/. */
   image: "/awards/educationist-of-the-year-2026.jpg",
-  imageAlt: "S. Tatheer Hussain receiving the Educationist of the Year 2026 award at Connected Pakistan Awards (CPCX 2026)",
+  imageAlt: "S. Tatheer Hussain holding the Educationist of the Year 2026 trophy at Connected Pakistan Awards (CPCX 2026)",
+  stageImage: "/awards/educationist-of-the-year-2026-stage.jpg",
+  stageImageAlt: "S. Tatheer Hussain receiving the Educationist of the Year 2026 award on stage at CPCX Awards 2026",
   /** Set to the official Connected Pakistan / CPCX 2026 verification URL once confirmed. */
   verificationUrl: "",
   summary:

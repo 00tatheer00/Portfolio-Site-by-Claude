@@ -35,19 +35,46 @@ const contactJsonLd = {
 
 export default function Contact() {
   return (
-    <InfoPage page="contact" label="Contact" title={<>Let&apos;s <span className="blue">talk.</span></>}
-      intro={<p>For web projects, training, university courses or talks. I usually reply within 24 hours.</p>}>
+    <InfoPage
+      page="contact"
+      label="Contact"
+      title={<>Let&apos;s <span className="blue">talk.</span></>}
+      intro={<p>For web projects, training, university courses, or speaking invitations. I usually reply within 24 hours.</p>}
+      aside={
+        <div className="info-stat-pill">
+          <span className="mono mute">Location</span>
+          <strong>{PROFILE.location}</strong>
+          <span className="mono mute">On-site &amp; remote worldwide</span>
+        </div>
+      }
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }} />
-      <div className="contact-cards">
-        <a className="cc" href={PROFILE.links.whatsapp} target="_blank" rel="noopener noreferrer"><span className="mono mute">WhatsApp</span><strong>{PROFILE.phone}</strong></a>
-        <a className="cc" href={`mailto:${PROFILE.email}`}><span className="mono mute">Email</span><strong>{PROFILE.email}</strong></a>
-        <a className="cc" href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer"><span className="mono mute">LinkedIn</span><strong>in/tatheer-hussain</strong></a>
-        <a className="cc" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer"><span className="mono mute">GitHub</span><strong>00tatheer00</strong></a>
-      </div>
-      <p><strong>Location:</strong> {PROFILE.location}. Available on-site in Peshawar and remotely worldwide.</p>
-      <h2>What I can help with</h2>
-      <ul>{SERVICES.map((s) => <li key={s.t}><strong>{s.t}:</strong> {s.d}</li>)}</ul>
-      <p><Link href="/#hire" className="btn btn-blue">Use the project form →</Link></p>
+
+      <section className="info-sec">
+        <div className="info-grid-4">
+          <a className="cc" href={PROFILE.links.whatsapp} target="_blank" rel="noopener noreferrer"><span className="mono mute">WhatsApp</span><strong>{PROFILE.phone}</strong></a>
+          <a className="cc" href={`mailto:${PROFILE.email}`}><span className="mono mute">Email</span><strong>{PROFILE.email}</strong></a>
+          <a className="cc" href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer"><span className="mono mute">LinkedIn</span><strong>in/tatheer-hussain</strong></a>
+          <a className="cc" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer"><span className="mono mute">GitHub</span><strong>00tatheer00</strong></a>
+        </div>
+      </section>
+
+      <section className="info-sec">
+        <span className="mono mute">How we can work together</span>
+        <h2 className="info-h2">Services</h2>
+        <div className="info-grid-4">
+          {SERVICES.map((s) => (
+            <div className="info-card" key={s.n}>
+              <span className="mono mute">({s.n})</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ marginTop: 32 }}>
+          <Link href="/#hire" className="btn btn-blue">Use the project enquiry form →</Link>
+        </p>
+      </section>
     </InfoPage>
   );
 }

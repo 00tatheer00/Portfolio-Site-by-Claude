@@ -11,7 +11,15 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <InfoPage page="privacy" label="Legal" title="Privacy Policy" intro={<p className="mono mute">Last updated {LEGAL_UPDATED}</p>}>
-      {PRIVACY.map((t) => <section key={t.h}><h2>{t.h}</h2><p>{t.p}</p></section>)}
+      <div className="info-grid-2">
+        {PRIVACY.map((t, i) => (
+          <section className="info-card" key={t.h}>
+            <span className="mono mute">0{i + 1}</span>
+            <h2>{t.h}</h2>
+            <p>{t.p}</p>
+          </section>
+        ))}
+      </div>
     </InfoPage>
   );
 }

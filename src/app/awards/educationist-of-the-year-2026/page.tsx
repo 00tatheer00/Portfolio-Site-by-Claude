@@ -28,6 +28,7 @@ const awardJsonLd = {
       inLanguage: "en",
       dateModified: "2026-12-25",
       about: { "@id": `${SITE.url}/#person` },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE.url}${PRIMARY_AWARD.stageImage}` },
     },
     {
       "@type": "BreadcrumbList",
@@ -43,34 +44,48 @@ export default function EducationistAwardPage() {
   return (
     <InfoPage
       page="award"
-      label="Award Recognition · 2026"
-      title={<>{PRIMARY_AWARD.title} <span className="blue">CPCX 2026.</span></>}
+      label="Award Recognition · CPCX 2026"
+      title={<>{PRIMARY_AWARD.title.split(" 2026")[0]} <span className="blue">2026.</span></>}
       intro={<p>{PRIMARY_AWARD.summary}</p>}
+      aside={
+        <div className="info-stat-pill">
+          <span className="mono mute">Connected Pakistan Awards</span>
+          <strong>Won by 2,105 votes</strong>
+          <span className="mono mute">Out of 9,406 public votes · CPCX 2026</span>
+        </div>
+      }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(awardJsonLd) }} />
 
-      <div className="award-detail-card">
-        {PRIMARY_AWARD.image ? (
-          <div className="award-photo-wrap">
+      <section className="info-sec" aria-label="Award photographs">
+        <div className="award-gallery">
+          <figure className="award-fig award-fig-wide">
+            <Image
+              src={PRIMARY_AWARD.stageImage}
+              alt={PRIMARY_AWARD.stageImageAlt}
+              width={1536}
+              height={1024}
+              priority
+              sizes="(max-width: 900px) 100vw, 60vw"
+              className="award-photo"
+            />
+            <figcaption className="mono mute">Stage presentation · Connected Pakistan Awards (CPCX 2026)</figcaption>
+          </figure>
+          <figure className="award-fig">
             <Image
               src={PRIMARY_AWARD.image}
               alt={PRIMARY_AWARD.imageAlt}
               width={1536}
               height={1024}
               priority
-              sizes="(max-width: 760px) 100vw, 760px"
+              sizes="(max-width: 900px) 100vw, 38vw"
               className="award-photo"
             />
-          </div>
-        ) : (
-          <div className="award-plaque" role="img" aria-label={`${PRIMARY_AWARD.title} — ${PRIMARY_AWARD.event}`}>
-            <span className="mono">{PRIMARY_AWARD.event}</span>
-            <strong>{PRIMARY_AWARD.title}</strong>
-            <span>Awarded to {PRIMARY_AWARD.recipient} · {PRIMARY_AWARD.year}</span>
-          </div>
-        )}
+            <figcaption className="mono mute">{PRIMARY_AWARD.recipient} with the CPCX 2026 trophy</figcaption>
+          </figure>
+        </div>
 
-        <dl className="award-meta-grid">
+        <dl className="award-facts-bar">
           <div><dt className="mono mute">Award Title</dt><dd>{PRIMARY_AWARD.title}</dd></div>
           <div><dt className="mono mute">Awarding Organization</dt><dd>{PRIMARY_AWARD.event}</dd></div>
           <div><dt className="mono mute">Year</dt><dd>{PRIMARY_AWARD.year}</dd></div>
@@ -78,21 +93,30 @@ export default function EducationistAwardPage() {
         </dl>
 
         {PRIMARY_AWARD.verificationUrl && (
-          <p style={{ marginTop: 20 }}>
+          <p style={{ marginTop: 24 }}>
             <a href={PRIMARY_AWARD.verificationUrl} target="_blank" rel="noopener noreferrer" className="btn btn-blue">
               Verify official award listing ↗
             </a>
           </p>
         )}
-      </div>
+      </section>
 
-      <h2>About the Recipient</h2>
-      {ABOUT_TEXT.map((p) => <p key={p}>{p}</p>)}
-
-      <p className="award-nav-links">
-        <Link href="/about" className="btn btn-line">Read full biography →</Link>{" "}
-        <Link href="/contact" className="btn btn-blue">Invite for talks or training →</Link>
-      </p>
+      <section className="info-sec info-split">
+        <div className="info-panel info-panel-dark">
+          <span className="mono" style={{ opacity: 0.75 }}>About the Recipient</span>
+          <h2>{PRIMARY_AWARD.recipient}</h2>
+          {ABOUT_TEXT.slice(0, 2).map((p) => <p key={p}>{p}</p>)}
+        </div>
+        <div className="info-panel">
+          <span className="mono mute">Education &amp; Leadership</span>
+          <h2>Engineering &amp; Mentorship</h2>
+          {ABOUT_TEXT.slice(2).map((p) => <p key={p}>{p}</p>)}
+          <div className="award-nav-links">
+            <Link href="/about" className="btn btn-line">Read full biography →</Link>
+            <Link href="/contact" className="btn btn-blue">Invite for talks or training →</Link>
+          </div>
+        </div>
+      </section>
     </InfoPage>
   );
 }
