@@ -41,12 +41,13 @@ export default function Hero() {
   // On slow devices / repeat visits the hero is simply shown: nothing waits on JS.
   const intro = useRef(false);
   useGSAP(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const covered = !document.documentElement.classList.contains("ld-done");
     intro.current = covered;
     if (!covered) return;
     gsap.set(".hero-name .ch", { yPercent: 100 });
     gsap.set(".hero-up", { y: 30, opacity: 0 });
-    gsap.set(".photo", { scale: 0.85, rotate: -14 });
+    gsap.set(".photo", { scale: 0.85, rotation: -14 });
   }, { scope: root });
 
   // Mount the WebGL sphere only once the page is visible and the browser is idle.
@@ -66,12 +67,12 @@ export default function Hero() {
       const tl = gsap.timeline();
       tl.to(".hero-name .ch", { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.035 })
         .to(".hero-up", { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.05 }, 0.1)
-        .to(".photo", { scale: 1, rotate: 0, duration: 1, ease: "back.out(1.6)", clearProps: "rotate,scale" }, 0.25);
+        .to(".photo", { scale: 1, rotation: -6, duration: 1, ease: "back.out(1.6)", clearProps: "transform" }, 0.25);
     }
 
     const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
     gsap.to(".hero-name", { yPercent: 30, ease: "none", scrollTrigger: st });
-    gsap.to(".photo", { yPercent: -60, ease: "none", scrollTrigger: st });
+    gsap.to(".photo-parallax", { yPercent: -60, ease: "none", scrollTrigger: st });
   }, { scope: root, dependencies: [loaded] });
 
   return (
@@ -97,11 +98,13 @@ export default function Hero() {
 
         <div className="hero-stage">
           {Blob3d ? <Blob3d /> : <div className="blob blob-css" aria-hidden><i /></div>}
-          <div className="photo" data-cursor="hi!">
-            {img ? (
-              <Image src="/tatheer.webp" width={600} height={800} alt="Portrait of S. Tatheer Hussain, Educationist of the Year 2026, software engineer and technology educator" priority fetchPriority="high" sizes="(max-width:900px) 45vw, 280px" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
-            ) : <div className="mono-fallback">ST</div>}
-            <span className="photo-tag">👋 That&apos;s me</span>
+          <div className="photo-parallax">
+            <div className="photo" data-cursor="hi!">
+              {img ? (
+                <Image src="/tatheer.webp" width={600} height={800} alt="Portrait of S. Tatheer Hussain, Educationist of the Year 2026, software engineer and technology educator" priority fetchPriority="high" sizes="(max-width:900px) 45vw, 280px" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} onError={() => setImg(false)} />
+              ) : <div className="mono-fallback">ST</div>}
+              <span className="photo-tag">👋 That&apos;s me</span>
+            </div>
           </div>
           <div className="hero-chips">
             <span className="chip-float hero-up"><i style={{ background: "var(--sun)" }} />Educationist of the Year 2026</span>
