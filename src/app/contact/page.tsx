@@ -56,6 +56,10 @@ export default function Contact() {
           <a className="cc" href={`mailto:${PROFILE.email}`}><span className="mono mute">Email</span><strong>{PROFILE.email}</strong></a>
           <a className="cc" href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer"><span className="mono mute">LinkedIn</span><strong>in/tatheer-hussain</strong></a>
           <a className="cc" href={PROFILE.links.github} target="_blank" rel="noopener noreferrer"><span className="mono mute">GitHub</span><strong>00tatheer00</strong></a>
+          <a className="cc" href={PROFILE.links.youtube} target="_blank" rel="noopener noreferrer"><span className="mono mute">YouTube</span><strong>@statheerhussain</strong></a>
+          <a className="cc" href={PROFILE.links.facebook} target="_blank" rel="noopener noreferrer"><span className="mono mute">Facebook</span><strong>tatheer_hussainsth</strong></a>
+          <a className="cc" href={PROFILE.links.linktree} target="_blank" rel="noopener noreferrer"><span className="mono mute">Linktree</span><strong>tatheer_hussain</strong></a>
+          <a className="cc" href={PROFILE.links.projects} target="_blank" rel="noopener noreferrer"><span className="mono mute">Projects</span><strong>tatheer-projects</strong></a>
         </div>
       </section>
 

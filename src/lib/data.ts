@@ -14,12 +14,11 @@ export const PROFILE = {
   links: {
     linkedin: "https://www.linkedin.com/in/tatheer-hussain",
     github: "https://github.com/00tatheer00",
+    youtube: "https://www.youtube.com/@statheerhussain",
+    facebook: "https://www.facebook.com/tatheer_hussainsth",
+    linktree: "https://linktr.ee/tatheer_hussain",
     projects: "https://tatheer-projects.vercel.app/",
     whatsapp: "https://wa.me/923275792600",
-    // Add verified URLs when available:
-    // facebook: "",
-    // instagram: "",
-    // youtube: "",
   },
 };
 

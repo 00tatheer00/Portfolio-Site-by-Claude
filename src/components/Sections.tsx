@@ -401,10 +401,13 @@ export function Footer() {
             <div style={{ display: "grid", gap: 20 }}>
               <button className="mail-btn" onClick={copy} data-cursor="copy">{PROFILE.email}<small>Copy</small></button>
               <div className="foot-links">
-                <a href={PROFILE.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href={PROFILE.links.github} target="_blank" rel="noopener">GitHub ↗</a>
-                <a href={PROFILE.links.projects} target="_blank" rel="noopener">Projects ↗</a>
-                <a href={PROFILE.links.whatsapp} target="_blank" rel="noopener">WhatsApp ↗</a>
+                <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href={PROFILE.links.youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                <a href={PROFILE.links.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+                <a href={PROFILE.links.linktree} target="_blank" rel="noopener noreferrer">Linktree ↗</a>
+                <a href={PROFILE.links.projects} target="_blank" rel="noopener noreferrer">Projects ↗</a>
+                <a href={PROFILE.links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
               </div>
             </div>
             <a className="talk" href={`mailto:${PROFILE.email}`} data-magnetic>Start a<br />project ↗</a>

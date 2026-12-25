@@ -100,6 +100,7 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
       name: "Tech4Edges®",
+      url: "https://www.tech4edges.com/",
       description: "Software engineering and digital product company founded and led by S. Tatheer Hussain.",
       founder: { "@id": personId },
       employee: { "@id": personId },

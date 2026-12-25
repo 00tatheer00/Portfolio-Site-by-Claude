@@ -34,6 +34,9 @@ const contactMd = () =>
     `- WhatsApp: ${PROFILE.links.whatsapp}`,
     `- LinkedIn: ${PROFILE.links.linkedin}`,
     `- GitHub: ${PROFILE.links.github}`,
+    `- YouTube: ${PROFILE.links.youtube}`,
+    `- Facebook: ${PROFILE.links.facebook}`,
+    `- Linktree: ${PROFILE.links.linktree}`,
     `- Projects: ${PROFILE.links.projects}`,
     `- Location: ${PROFILE.location} (works remotely worldwide)`,
   ].join("\n");

@@ -23,7 +23,11 @@ Every page below is also available as Markdown: request it with `Accept: text/ma
 
 - [LinkedIn](https://www.linkedin.com/in/tatheer-hussain): Professional profile
 - [GitHub](https://github.com/00tatheer00): Code
+- [YouTube](https://www.youtube.com/@statheerhussain): Tech & programming tutorials
+- [Facebook](https://www.facebook.com/tatheer_hussainsth): Social profile
+- [Linktree](https://linktr.ee/tatheer_hussain): All links
 - [Projects](https://tatheer-projects.vercel.app/): Project showcase
+- [Tech4Edges®](https://www.tech4edges.com/): Company website
 
 ## Optional
 
