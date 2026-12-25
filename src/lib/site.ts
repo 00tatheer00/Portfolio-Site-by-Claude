@@ -2,9 +2,9 @@ export const SITE = {
   url: "https://tatheeri.com",
   name: "S. Tatheer Hussain",
   shortName: "Tatheer",
-  title: "S. Tatheer Hussain | Educationist of the Year 2026 | Software Engineer & Educator",
+  title: "S. Tatheer Hussain | Educationist of the Year 2026 | Engineer",
   description:
-    "S. Tatheer Hussain is Educationist of the Year 2026 (CPCX 2026), Software Engineer, Technology Educator, Founder & CEO of Tech4Edges®, and Managing Director of EEST in Pakistan.",
+    "S. Tatheer Hussain — Educationist of the Year 2026, Software Engineer, Technology Educator & Founder of Tech4Edges® (EEST Managing Director) in Pakistan.",
   longDescription:
     "S. Tatheer Hussain is Educationist of the Year 2026 (Connected Pakistan Awards – CPCX 2026), a Software Engineer, Technology Educator, Founder & CEO of Tech4Edges®, Managing Director of Emerging Edge School of Technology (EEST), Tech Manager at Peaks & Plans, and Visiting Lecturer in Computer Science at the University of Peshawar. He builds scalable web systems and has mentored 2,000+ developers.",
   locale: "en_US",
