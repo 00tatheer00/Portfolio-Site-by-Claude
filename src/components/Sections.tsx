@@ -17,8 +17,8 @@ export function Reveal({ lines, className = "h2" }: { lines: React.ReactNode[]; 
   useGSAP(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.from(ref.current!.querySelectorAll(".split-line > span"), {
-      yPercent: 105, duration: 1.3, ease: "expo.out", stagger: 0.09,
-      scrollTrigger: { trigger: ref.current, start: "top 88%" },
+      yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.08,
+      scrollTrigger: { trigger: ref.current, start: "top 92%", once: true },
     });
   }, { scope: ref });
   return <h2 className={className} ref={ref}>{lines.map((l, i) => <span className="split-line" key={i}><span>{l}</span></span>)}</h2>;
@@ -112,10 +112,10 @@ export function Statement() {
   useGSAP(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.from(".statement .w", {
-      yPercent: 60, opacity: 0, rotate: 4, duration: 1, ease: "expo.out", stagger: 0.025,
-      scrollTrigger: { trigger: ".statement", start: "top 80%" },
+      yPercent: 60, opacity: 0, rotate: 4, duration: 0.9, ease: "expo.out", stagger: 0.02,
+      scrollTrigger: { trigger: ".statement", start: "top 92%", once: true },
     });
-    gsap.from(".statement .pill", { scale: 0, duration: 0.9, ease: "back.out(2.5)", stagger: 0.12, scrollTrigger: { trigger: ".statement", start: "top 70%" } });
+    gsap.from(".statement .pill", { scale: 0, duration: 0.85, ease: "back.out(2.5)", stagger: 0.1, scrollTrigger: { trigger: ".statement", start: "top 88%", once: true } });
   }, { scope: ref });
   const W = (s: string) => s.split(" ").map((w, i) => <span className="w" key={s + i}>{w}&nbsp;</span>);
   return (
@@ -177,7 +177,7 @@ export function Experience() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.from(".xp", { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".xp-list", start: "top 85%" } });
+    gsap.from(".xp", { y: 40, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".xp-list", start: "top 92%", once: true } });
   }, { scope: ref });
   const dot = (t: string) => (t === "build" ? "var(--blue)" : t === "teach" ? "var(--sun)" : "var(--lilac)");
   return (
@@ -229,10 +229,10 @@ export function Impact() {
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => { el.textContent = (+el.dataset.count!).toLocaleString(); });
       return;
     }
-    gsap.from(".bx", { y: 80, opacity: 0, scale: 0.94, duration: 1.2, ease: "expo.out", stagger: 0.07, scrollTrigger: { trigger: ".bento", start: "top 82%" } });
+    gsap.from(".bx", { y: 60, opacity: 0, scale: 0.95, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".bento", start: "top 92%", once: true } });
     gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
       const o = { v: 0 };
-      gsap.to(o, { v: +el.dataset.count!, duration: 2.4, ease: "power4.out", scrollTrigger: { trigger: el, start: "top 90%" }, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString(); }, onComplete: () => { el.textContent = (+el.dataset.count!).toLocaleString(); } });
+      gsap.to(o, { v: +el.dataset.count!, duration: 2.2, ease: "power4.out", scrollTrigger: { trigger: el, start: "top 92%", once: true }, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString(); }, onComplete: () => { el.textContent = (+el.dataset.count!).toLocaleString(); } });
     });
   }, { scope: ref });
   return (
@@ -335,7 +335,7 @@ export function Credentials() {
   const ref = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.from(".cert", { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".cert-list", start: "top 85%" } });
+    gsap.from(".cert", { y: 40, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: ".cert-list", start: "top 92%", once: true } });
   }, { scope: ref });
   return (
     <section className="sec" id="credentials" ref={ref} style={{ paddingTop: 0 }} data-theme-section="light">

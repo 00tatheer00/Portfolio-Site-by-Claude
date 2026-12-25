@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 function setTheme(name: "light" | "dark") {
   if (document.body.dataset.theme === name) return;
@@ -56,11 +57,15 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     syncTheme();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    ScrollTrigger.refresh();
+    const refresh = () => ScrollTrigger.refresh();
+    refresh();
+    document.fonts?.ready.then(refresh).catch(() => {});
+    window.addEventListener("load", refresh, { once: true });
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("load", refresh);
     };
   }, [loaded]);
 
