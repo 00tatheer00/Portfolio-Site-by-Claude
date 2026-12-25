@@ -51,25 +51,15 @@ export function AwardSpotlight() {
             </div>
           </div>
           <div className="award-media">
-            {PRIMARY_AWARD.stageImage && PRIMARY_AWARD.image ? (
-              <div className="award-dual">
-                <Image
-                  src={PRIMARY_AWARD.stageImage}
-                  alt={PRIMARY_AWARD.stageImageAlt}
-                  width={1536}
-                  height={1024}
-                  sizes="(max-width: 900px) 100vw, 480px"
-                  className="award-img"
-                />
-                <Image
-                  src={PRIMARY_AWARD.image}
-                  alt={PRIMARY_AWARD.imageAlt}
-                  width={1536}
-                  height={1024}
-                  sizes="(max-width: 900px) 100vw, 480px"
-                  className="award-img"
-                />
-              </div>
+            {PRIMARY_AWARD.stageImage ? (
+              <Image
+                src={PRIMARY_AWARD.stageImage}
+                alt={PRIMARY_AWARD.stageImageAlt}
+                width={1536}
+                height={1024}
+                sizes="(max-width: 900px) 100vw, 480px"
+                className="award-img"
+              />
             ) : PRIMARY_AWARD.image ? (
               <Image
                 src={PRIMARY_AWARD.image}
