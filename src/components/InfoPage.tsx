@@ -56,9 +56,10 @@ export default function InfoPage({ page, label, title, intro, aside, children }:
               <Link href="/about">About</Link>
               <Link href="/awards/educationist-of-the-year-2026">Award 2026</Link>
               <Link href="/contact">Contact</Link>
-              <Link href="/terms">Terms</Link>
-              <Link href="/privacy">Privacy</Link>
-              <a href={PAGES[page].md} type="text/markdown">Markdown</a>
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/terms">Terms of Service</Link>
+              <Link href="/privacy">Site Privacy</Link>
+              {page !== "privacy-policy" && <a href={PAGES[page].md} type="text/markdown">Markdown</a>}
               <a href="/llms.txt">llms.txt</a>
             </nav>
           </div>

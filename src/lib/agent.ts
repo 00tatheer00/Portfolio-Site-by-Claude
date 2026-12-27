@@ -12,8 +12,9 @@ export const PAGES = {
   about: { path: "/about", md: "/about.md", title: `About | ${SITE.name}` },
   award: { path: "/awards/educationist-of-the-year-2026", md: "/awards/educationist-of-the-year-2026.md", title: `${PRIMARY_AWARD.title} | ${SITE.name}` },
   contact: { path: "/contact", md: "/contact.md", title: `Contact | ${SITE.name}` },
-  terms: { path: "/terms", md: "/terms.md", title: `Terms of Use | ${SITE.name}` },
+  terms: { path: "/terms", md: "/terms.md", title: "Terms of Service – Tatheer Automation" },
   privacy: { path: "/privacy", md: "/privacy.md", title: `Privacy Policy | ${SITE.name}` },
+  "privacy-policy": { path: "/privacy-policy", md: "/privacy.md", title: "Privacy Policy – Tatheer Automation" },
 } as const;
 export type PageKey = keyof typeof PAGES;
 
@@ -102,6 +103,8 @@ export function pageMarkdown(page: PageKey): string {
       return [head("Terms of Use", `Terms for using ${SITE.url}. Last updated ${LEGAL_UPDATED}.`), ...TERMS.map((t) => `## ${t.h}\n\n${t.p}`)].join("\n\n") + "\n";
     case "privacy":
       return [head("Privacy Policy", `How ${SITE.url} handles your information. Last updated ${LEGAL_UPDATED}.`), ...PRIVACY.map((t) => `## ${t.h}\n\n${t.p}`)].join("\n\n") + "\n";
+    case "privacy-policy":
+      return [head("Privacy Policy – Tatheer Automation", `Privacy Policy for Tatheer Automation (${SITE.url}/privacy-policy).`), ...PRIVACY.map((t) => `## ${t.h}\n\n${t.p}`)].join("\n\n") + "\n";
   }
 }
 

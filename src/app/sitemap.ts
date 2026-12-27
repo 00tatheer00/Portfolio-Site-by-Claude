@@ -12,8 +12,9 @@ const LAST_MODIFIED = {
   about: "2026-12-25T17:20:00+05:00",
   award: "2026-12-25T17:20:00+05:00",
   contact: "2026-12-25T17:20:00+05:00",
-  terms: "2026-12-25T13:06:13+05:00",
+  terms: "2026-12-27T13:25:00+05:00",
   privacy: "2026-12-25T13:06:13+05:00",
+  privacyPolicy: "2026-12-27T13:25:00+05:00",
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -58,6 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(LAST_MODIFIED.privacy),
       changeFrequency: "yearly",
       priority: 0.3,
+    },
+    {
+      url: `${SITE.url}/privacy-policy`,
+      lastModified: new Date(LAST_MODIFIED.privacyPolicy),
+      changeFrequency: "yearly",
+      priority: 0.4,
     },
   ];
 }

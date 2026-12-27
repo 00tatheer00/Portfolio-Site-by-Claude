@@ -415,7 +415,7 @@ export function Footer() {
         </div>
         <div className="wrap">
           <nav className="foot-site mono" aria-label="Site">
-            <Link href="/about">About</Link><Link href={PRIMARY_AWARD.slug}>Award 2026</Link><Link href="/contact">Contact</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><a href="/llms.txt">llms.txt</a>
+            <Link href="/about">About</Link><Link href={PRIMARY_AWARD.slug}>Award 2026</Link><Link href="/contact">Contact</Link><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms</Link><Link href="/privacy">Site Privacy</Link><a href="/llms.txt">llms.txt</a>
           </nav>
           <div className="foot-meta mono">
             <span>© 2026 {SITE.name}</span>
